@@ -1,4 +1,5 @@
 
+
 rm(list = ls())
 
 library(ggplot2)
@@ -15,8 +16,8 @@ library(dplyr)
 #install.packages("readr")
 library(readr)
 
-data <- read.delim("/vast/eande106/projects/Nikita/briggsae_GWAS_2025/2026_Fecundity_manuscript/processed_data/311strains_avgBS_A3567_4_1_.tsv")
-data_repwise <- read.delim("/vast/eande106/projects/Nikita/briggsae_GWAS_2025/2026_Fecundity_manuscript/processed_data/311strains_avgBS_A3567_4_1_repwise.tsv")
+data <- read.delim("Desktop/2026_Briggsae_fecundity_manuscript/processed_data/311strains_avgBS_A3567_4_1_.tsv")
+data_repwise <- read.delim("Desktop/2026_Briggsae_fecundity_manuscript/processed_data/311strains_avgBS_A3567_4_1_repwise.tsv")
 
 ###Having only two colors:
 ### build color map with two colors:
@@ -24,162 +25,137 @@ data_repwise <- read.delim("/vast/eande106/projects/Nikita/briggsae_GWAS_2025/20
 divergent_col <- "#0072B2"
 nondivergent_col <- "#E69F00"
 
-# ============================================================
-# 1. LIFETIME FECUNDITY
-# ============================================================
 
-df_summary <- data_repwise %>%
-  group_by(Strain) %>%
+fecundity_summary <- data_repwise %>%
+  group_by(Strain, Div) %>%
   summarise(
-    Div = first(Div),
-    mean_fec = mean(total_count, na.rm = TRUE),
-    sem_fec = sd(total_count, na.rm = TRUE) /
-      sqrt(sum(!is.na(total_count))),
+    across(
+      d1:d5,
+      ~ mean(.x, na.rm = TRUE)
+    ),
     .groups = "drop"
   )
 
-# Get the strain order used in the lifetime fecundity plot
-strain_order <- df_summary %>%
-  arrange(mean_fec) %>%
-  pull(Strain)
 
-
-# Apply the strain order
-df_summary <- df_summary %>%
-  mutate(
-    Strain = factor(
-      Strain,
-      levels = strain_order
-    )
-  )
-
-
-# ---------------------------------------------------------
-# 1. Convert daily fecundity to cumulative fecundity
-#    for each replicate
-# ---------------------------------------------------------
-data_daywise <- data_repwise %>%
+fecundity_long <- fecundity_summary %>%
   pivot_longer(
-    cols = c(d1, d2, d3, d4, d5),
+    cols = d1:d5,
     names_to = "Day",
-    values_to = "fecundity"
+    values_to = "Mean_fecundity"
   ) %>%
   mutate(
     Day = factor(
       Day,
-      levels = c("d1", "d2", "d3", "d4", "d5"),
-      labels = c(
-        "1",
-        "2",
-        "3",
-        "4",
-        "5"
-      )
-    ),
-    # Use EXACTLY the same strain order as the lifetime plot
-    Strain = factor(
-      Strain,
-      levels = strain_order
+      levels = paste0("d", 1:5),
+      labels = as.character(1:5)
     )
   )
 
+##Mean fecundity for each day##
+library(dplyr)
+library(tidyr)
 
-# ---------------------------------------------------------
-# 1. Average daily fecundity across assays and replicates
-#    for each strain, then calculate cumulative fecundity
-# ---------------------------------------------------------
-
-data_cumulative <- data_daywise %>%
-  group_by(Strain, Day) %>%
+df_daily_summary <- fecundity_summary %>%
+  pivot_longer(
+    cols = d1:d5,
+    names_to = "Day",
+    values_to = "Fecundity"
+  ) %>%
+  group_by(Day) %>%
   summarise(
-    Div = first(Div),
-    mean_fecundity = mean(fecundity, na.rm = TRUE),
+    mean_fec = mean(Fecundity, na.rm = TRUE),
+    sd_fec = sd(Fecundity, na.rm = TRUE),
+    n = sum(!is.na(Fecundity)),
     .groups = "drop"
-  ) %>%
-  arrange(Strain, Day) %>%
-  group_by(Strain) %>%
-  mutate(
-    cumulative_fec = cumsum(mean_fecundity)
-  ) %>%
-  ungroup()
+  )
+
+df_daily_summary
 
 
-# ---------------------------------------------------------
-# 2. Summary: one value per strain per day
-# ---------------------------------------------------------
-
-df_summary_cumulative <- data_cumulative %>%
-  dplyr::select(Strain, Div, Day, cumulative_fec)
-
-
-# ---------------------------------------------------------
-# 3. Colors
-# ---------------------------------------------------------
-
-divergent_col <- "#0072B2"
-nondivergent_col <- "#E69F00"
-
-
-# ---------------------------------------------------------
-# 4. Plot cumulative fecundity
-# ---------------------------------------------------------
-
-
-p_cumulative <- ggplot(
-  df_summary_cumulative,
+p_fecundity <- ggplot(
+  fecundity_long,
   aes(
     x = Day,
-    y = cumulative_fec,
-    group = Strain,
-    color = Div
+    y = Mean_fecundity
   )
 ) +
-  geom_line(
-    linewidth = 0.25,
-    alpha = 0.5
+  
+  # Boxplots
+  geom_boxplot(
+    fill = "grey90",
+    color = "black",
+    width = 0.6,
+    outlier.shape = NA,
+    linewidth = 0.4
   ) +
-  geom_point(
-    size = 0.6,
-    alpha = 0.5
+  
+  # Individual strain means
+  geom_jitter(
+    aes(color = Div),
+    width = 0.12,
+    size = 0.5,
+    alpha = 0.6
   ) +
+  
+  # Divergent / nondivergent colors
   scale_color_manual(
     values = c(
       "Div" = divergent_col,
       "NoDiv" = nondivergent_col
     )
   ) +
+  
   labs(
     x = "Day",
-    y = "Cumulative fecundity",
-    color = NULL
+    y = "Mean fecundity",
+    color = "Divergence"
   ) +
-  theme_classic() +
+  
+  theme_classic(
+    base_family = "Helvetica"
+  ) +
+  
   theme(
-    text = element_text(
-      family = "Helvetica",
-      size = 12,
-      color = "black"
-    ),
-    axis.text = element_text(
-      family = "Helvetica",
-      size = 12,
-      color = "black"
-    ),
+    
     axis.title = element_text(
       family = "Helvetica",
       size = 12,
       color = "black"
     ),
-    legend.text = element_text(
+    
+    axis.text = element_text(
       family = "Helvetica",
       size = 12,
       color = "black"
     ),
-    legend.position = "none"
+   
+     legend.position = "none",
+    
+   # legend.title = element_text(
+    #  family = "Helvetica",
+    #  size = 10,
+    #  color = "black"
+   # ),
+    
+   # legend.text = element_text(
+   #   family = "Helvetica",
+   #   size = 10,
+    #  color = "black"
+   # ),
+    
+    strip.text = element_text(
+      family = "Helvetica",
+      size = 12,
+      color = "black"
+    ),
+    
+    strip.background = element_blank()
   )
-p_cumulative
+
+p_fecundity
+
+ggsave("Desktop/2026_Briggsae_fecundity_manuscript/plots/20261201_FigureS7.tif",
+       plot = p_fecundity, width = 7.5, height = 2.5, units = "in", bg = "white")
 
 
-ggsave("/vast/eande106/projects/Nikita/briggsae_GWAS_2025/2026_Fecundity_manuscript/plots/FigureS7.tif",
-       plot = p_cumulative, width = 7.5, height = 2.5, units = "in", dpi = 350, bg = "white")
 

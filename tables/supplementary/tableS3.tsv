@@ -1,0 +1,312 @@
+Strain	substrate	substrate_temp	relatedness_group	lat	long	geo	geo_color	relatedness_group_color
+ECA1149	Rotting_nut/pod/seed/fruit	23.3	Tropical	21.34293	-157.8239	Hawaii	#66C2A5	#ff0000
+ECA161	Vegetal_litter/mix	NA	Tropical	20.854584	-156.169313	Hawaii	#66C2A5	#ff0000
+NIC802	Rotting_flower	NA	Tropical	23.83701	120.72771	Taiwan	#E5C494	#ff0000
+BRC20093	Rotting_flower	NA	Tropical	23.94991389	121.5518917	Taiwan	#E5C494	#ff0000
+BRC20103	Rotting_nut/pod/seed/fruit	NA	Tropical	25.04655556	121.6149472	Taiwan	#E5C494	#ff0000
+BRC20241	Rotting_nut/pod/seed/fruit	NA	Tropical	23.836415	120.725183	Taiwan	#E5C494	#ff0000
+BRC20294	NA	NA	Tropical	24.993796	121.53514	Taiwan	#E5C494	#ff0000
+BRC20309	NA	NA	TH	24.70210833	121.73775	Taiwan	#E5C494	#aeb400
+BRC20346	NA	NA	TH	24.84201944	121.9516639	Taiwan	#E5C494	#aeb400
+BRC20366	Vegetal_litter/mix	NA	TH	25.11698	121.733184	Taiwan	#E5C494	#aeb400
+BRC20501	NA	NA	TH	24	121.5	Taiwan	#E5C494	#aeb400
+BRC20530	Vegetal_litter/mix	NA	TD1	23.33725	120.712389	Taiwan	#E5C494	#f3c588
+BRC20535	Rotting_nut/pod/seed/fruit	NA	TH	24.182667	121.626472	Taiwan	#E5C494	#aeb400
+ECA1170	Vegetal_litter/mix	26	TH	21.40083	-157.8887	Hawaii	#66C2A5	#aeb400
+ECA1443	Rotting_flower	25.9	TH	22.053315	-159.36556	Hawaii	#66C2A5	#aeb400
+ECA1471	Vegetal_litter/mix	20.2	Tropical	21.311842	-157.76172	Hawaii	#66C2A5	#ff0000
+ECA1517	Vegetal_litter/mix	22	Tropical	21.317117	-157.81976	Hawaii	#66C2A5	#ff0000
+ECA1587	Rotting_nut/pod/seed/fruit	20	Tropical	21.308944	-157.7956	Hawaii	#66C2A5	#ff0000
+ECA1609	Rotting_nut/pod/seed/fruit	19.5	Tropical	21.329439	-157.82219	Hawaii	#66C2A5	#ff0000
+ECA1621	Vegetal_litter/mix	22.5	Tropical	21.301669	-157.76258	Hawaii	#66C2A5	#ff0000
+ECA182	NA	NA	Tropical	21.465	-157.9968	Hawaii	#66C2A5	#ff0000
+ECA2623	Rotting_nut/pod/seed/fruit	NA	Tropical	12.17453	-61.62731	Caribbean	#FFD92F	#ff0000
+ECA2625	Rotting_flower	26	Tropical	-26.6228223	152.6905986	Australia	#FC8D62	#ff0000
+ECA2666	Rotting_nut/pod/seed/fruit	21.8	AD	-21.16771623	148.504728	Australia	#FC8D62	#ff8200
+ECA2670	Rotting_nut/pod/seed/fruit	24.8	AD	-26.3588565	152.6355008	Australia	#FC8D62	#ff8200
+ECA371	Vegetal_litter/mix	NA	Tropical	22.0286111	-159.3825	Hawaii	#66C2A5	#ff0000
+ED3088	Compost	NA	Tropical	-26.166667	28.016667	Africa	#A6D854	#ff0000
+ED3102	Vegetal_litter/mix	NA	NWD	-1.316667	36.8	Africa	#A6D854	#00ff00
+EG6179	Rotting_nut/pod/seed/fruit	NA	Tropical	-17.53	-149.83	Pacific	#611EA1	#ff0000
+EG6265	Rotting_nut/pod/seed/fruit	NA	TH	18.11	-66.16	Caribbean	#FFD92F	#aeb400
+GUN124	Rotting_nut/pod/seed/fruit	NA	Temperate	42.4675	-76.48722222	North America	#A65628	#0000ff
+GXW22	Soil	NA	Tropical	23.15	113.35	Asia	#399EB8	#ff0000
+JU1885	Rotting_nut/pod/seed/fruit	NA	Tropical	7.2995	80.6437	Asia	#399EB8	#ff0000
+JU2056	Rotting_nut/pod/seed/fruit	NA	Tropical	22.219	-159.5763	Hawaii	#66C2A5	#ff0000
+JU3203	Rotting_flower	NA	KD	13.0727	77.579	Asia	#399EB8	#8b3700
+JU3237	Rotting_nut/pod/seed/fruit	NA	Tropical	-12.76	45.09	Africa	#A6D854	#ff0000
+NIC1054	Rotting_nut/pod/seed/fruit	NA	Tropical	20.48991	-87.72797	Central America	#8DA0CB	#ff0000
+NIC123	Rotting_nut/pod/seed/fruit	NA	Tropical	16.1779	-61.6563	Caribbean	#FFD92F	#ff0000
+NIC1292	Rotting_flower	NA	Tropical	3.630410973	-53.20572797	South America	#E78AC3	#ff0000
+NIC1645	Rotting_nut/pod/seed/fruit	NA	TH	25.06549	121.82703	Taiwan	#E5C494	#aeb400
+NIC1667	Rotting_nut/pod/seed/fruit	NA	TH	25.10869	121.83743	Taiwan	#E5C494	#aeb400
+NIC532	Rotting_nut/pod/seed/fruit	NA	Tropical	16.018756	-61.593654	Caribbean	#FFD92F	#ff0000
+NIC578	Rotting_nut/pod/seed/fruit	NA	Tropical	15.40502	-61.34623	Caribbean	#FFD92F	#ff0000
+NIC790	Rotting_nut/pod/seed/fruit	NA	Tropical	23.83645	120.7249	Taiwan	#E5C494	#ff0000
+NIC901	Rotting_nut/pod/seed/fruit	NA	Tropical	-22.222833	166.485438	Pacific	#611EA1	#ff0000
+NIC984	Rotting_nut/pod/seed/fruit	NA	Tropical	4.03746	-52.67236	South America	#E78AC3	#ff0000
+PB420	Soil	NA	NA	NA	NA	NA	NA	NA
+QG1005	Rotting_flower	NA	Tropical	9.170573	-79.84316	Central America	#8DA0CB	#ff0000
+QG1141	Rotting_flower	NA	Tropical	9.160449	-79.840373	Central America	#8DA0CB	#ff0000
+QG2736	Bait	NA	Tropical	9.1598	-79.8399	Central America	#8DA0CB	#ff0000
+QG2848	Rotting_nut/pod/seed/fruit	NA	Tropical	-27.4627778	152.9905556	Australia	#FC8D62	#ff0000
+QG2964	Vegetal_litter/mix	NA	Tropical	9.166166667	-79.84	Central America	#8DA0CB	#ff0000
+QG2969	Rotting_nut/pod/seed/fruit	NA	Tropical	9.166416667	-79.84025	Central America	#8DA0CB	#ff0000
+QG3058	Rotting_nut/pod/seed/fruit	NA	Tropical	9.163116667	-79.8372	Central America	#8DA0CB	#ff0000
+QG3837	Rotting_nut/pod/seed/fruit	25.4	Tropical	10.42540556	-84.00121667	Central America	#8DA0CB	#ff0000
+QG3923	Mollusk	NA	Tropical	13.225206	-59.588132	Caribbean	#FFD92F	#ff0000
+QG4063	Rotting_nut/pod/seed/fruit	21.5	AD	-21.1461744	148.4998921	Australia	#FC8D62	#ff8200
+QG4094	Fungus	22.2	AD	-21.16862222	148.5080167	Australia	#FC8D62	#ff8200
+QG4233	Fungus	22.2	AD	-21.16862222	148.5080167	Australia	#FC8D62	#ff8200
+QG727	Rotting_flower	NA	Tropical	9.14141	-79.8285	Central America	#8DA0CB	#ff0000
+QG739	Rotting_nut/pod/seed/fruit	NA	Tropical	9.15447	-79.82758	Central America	#8DA0CB	#ff0000
+QG795	Rotting_flower	NA	Tropical	9.159222	-79.836495	Central America	#8DA0CB	#ff0000
+QG856	Rotting_stem	NA	Tropical	9.156459	-79.848792	Central America	#8DA0CB	#ff0000
+QG860	Rotting_flower	NA	Tropical	9.14141	-79.8285	Central America	#8DA0CB	#ff0000
+QG868	Rotting_nut/pod/seed/fruit	NA	Tropical	9.14141	-79.8285	Central America	#8DA0CB	#ff0000
+QG874	Rotting_flower	NA	Tropical	9.16478	-79.83927	Central America	#8DA0CB	#ff0000
+QG887	Rotting_flower	NA	Tropical	9.14576403	-79.8544232	Central America	#8DA0CB	#ff0000
+QG926	Rotting_flower	NA	Tropical	9.170573	-79.84316	Central America	#8DA0CB	#ff0000
+QG927	Rotting_nut/pod/seed/fruit	NA	Tropical	9.170850606	-79.8428988	Central America	#8DA0CB	#ff0000
+QG948	Rotting_nut/pod/seed/fruit	NA	Tropical	9.145492913	-79.8261379	Central America	#8DA0CB	#ff0000
+QG980	Rotting_flower	NA	Tropical	9.1491	-79.856143	Central America	#8DA0CB	#ff0000
+QG995	Rotting_flower	NA	Tropical	9.158893	-79.835315	Central America	#8DA0CB	#ff0000
+QX1800	Rotting_nut/pod/seed/fruit	NA	Tropical	20.8715	-156.1694	Hawaii	#66C2A5	#ff0000
+QX1801	Rotting_flower	NA	Tropical	20.8189	-156.0904	Hawaii	#66C2A5	#ff0000
+TWN1824	Soil	NA	TD1	24.69027778	121.4055556	Taiwan	#E5C494	#f3c588
+VX34	Vegetal_litter/mix	NA	Hubei	31.750834	113.98333	Asia	#399EB8	#16537e
+XZ1210	Rotting_nut/pod/seed/fruit	NA	Tropical	-23.571	-46.647	South America	#E78AC3	#ff0000
+XZ1213	Rotting_nut/pod/seed/fruit	NA	Tropical	-23.571	-46.647	South America	#E78AC3	#ff0000
+ZZY405	Mollusk	28	Tropical	22.875	114.0625	Asia	#399EB8	#ff0000
+ECA177	NA	NA	Tropical	21.282235	-157.801556	Hawaii	#66C2A5	#ff0000
+ECA2626	Rotting_nut/pod/seed/fruit	28.1	Tropical	-26.62221389	152.6910056	Australia	#FC8D62	#ff0000
+ECA2637	Rotting_nut/pod/seed/fruit	26.9	Tropical	-26.3674836	152.5852451	Australia	#FC8D62	#ff0000
+ECA2663	Rotting_nut/pod/seed/fruit	26.1	Tropical	-26.6213395	152.6923809	Australia	#FC8D62	#ff0000
+JU1337	Rotting_nut/pod/seed/fruit	NA	Tropical	8.32	77.075	Asia	#399EB8	#ff0000
+JU1814	Rotting_stem	NA	Tropical	4.9459	-52.316883	South America	#E78AC3	#ff0000
+NIC1117	Soil	NA	Tropical	-12.837789	-71.365833	South America	#E78AC3	#ff0000
+QG4070	Rotting_nut/pod/seed/fruit	23.5	Tropical	-21.1176781	148.5160414	Australia	#FC8D62	#ff0000
+BRC20077	Compost	NA	Tropical	24.793571	121.364232	Taiwan	#E5C494	#ff0000
+BRC20089	Rotting_nut/pod/seed/fruit	NA	Tropical	25.15533333	121.5465611	Taiwan	#E5C494	#ff0000
+BRC20095	Vegetal_litter/mix	NA	Tropical	24.74725	121.746266	Taiwan	#E5C494	#ff0000
+BRC20228	Rotting_flower	NA	Tropical	23.572084	120.900213	Taiwan	#E5C494	#ff0000
+BRC20369	Rotting_flower	NA	Tropical	23.7132	120.7855556	Taiwan	#E5C494	#ff0000
+ECA1571	Rotting_flower	24.3	Tropical	21.392064	-157.90236	Hawaii	#66C2A5	#ff0000
+ECA1637	Rotting_nut/pod/seed/fruit	17.2	Tropical	20.952098	-156.53317	Hawaii	#66C2A5	#ff0000
+ECA2373	Rotting_nut/pod/seed/fruit	17.4	Tropical	20.837072	-156.28088	Hawaii	#66C2A5	#ff0000
+ECA2621	Rotting_nut/pod/seed/fruit	24.4	AD	-26.6275648	152.8409822	Australia	#FC8D62	#ff8200
+ECA343	Rotting_nut/pod/seed/fruit	NA	Tropical	21.3166667	-157.8202778	Hawaii	#66C2A5	#ff0000
+EG5613	Rotting_nut/pod/seed/fruit	NA	Tropical	-23.18234	-44.19456	South America	#E78AC3	#ff0000
+HPT11	Rotting_flower	NA	ID	-7.8	112.516	Pacific	#611EA1	#6a329f
+HPT18	Vegetal_litter/mix	NA	ID	-7.8234117	112.5873372	Pacific	#611EA1	#6a329f
+JU1375	Mollusk	NA	Tropical	-21.0469	55.6885	Africa	#A6D854	#ff0000
+JU1399	Rotting_nut/pod/seed/fruit	NA	Tropical	5.9	-75.9	South America	#E78AC3	#ff0000
+JU1802	Rotting_nut/pod/seed/fruit	NA	Tropical	-21.12	55.778	Africa	#A6D854	#ff0000
+JU1884	Rotting_nut/pod/seed/fruit	NA	Tropical	15.7	-88.8	Central America	#8DA0CB	#ff0000
+JU2536	Vegetal_litter/mix	NA	Temperate	47.645976	19.274783	Europe	#E41A1C	#0000ff
+JU2861	Rotting_flower	NA	Tropical	52.1944	0.1264	Europe	#E41A1C	#ff0000
+JU2868	Soil	NA	Tropical	48.2053	16.3666	Europe	#E41A1C	#ff0000
+JU3200	Rotting_nut/pod/seed/fruit	NA	KD	13.0232	77.5668	Asia	#399EB8	#8b3700
+JU3206	Rotting_nut/pod/seed/fruit	NA	KD	13.07251	77.57924	Asia	#399EB8	#8b3700
+JU3327	Rotting_flower	NA	Tropical	31.23025	121.3955	Asia	#399EB8	#ff0000
+JU4080	Rotting_stem	NA	Tropical	12.0641	108.5043	Asia	#399EB8	#ff0000
+NIC1052	Rotting_nut/pod/seed/fruit	NA	Tropical	20.51328	-87.24718	Central America	#8DA0CB	#ff0000
+NIC1103	Rotting_nut/pod/seed/fruit	NA	Tropical	18.0383007	-89.6738919	Central America	#8DA0CB	#ff0000
+NIC117	Rotting_nut/pod/seed/fruit	NA	Tropical	16.1779	-61.6563	Caribbean	#FFD92F	#ff0000
+NIC1421	Rotting_nut/pod/seed/fruit	NA	Tropical	4.867854975	-52.34514599	South America	#E78AC3	#ff0000
+NIC1535	Rotting_flower	NA	Tropical	-17.088793	49.827329	Africa	#A6D854	#ff0000
+NIC1628	Rotting_nut/pod/seed/fruit	NA	Tropical	25.02113	121.58315	Taiwan	#E5C494	#ff0000
+NIC188	Rotting_flower	NA	Tropical	16.0455	-61.6938	Caribbean	#FFD92F	#ff0000
+NIC402	Rotting_nut/pod/seed/fruit	NA	Tropical	5.72896	-53.89008	South America	#E78AC3	#ff0000
+NIC583	Rotting_nut/pod/seed/fruit	NA	Tropical	15.40368	-61.34699	Caribbean	#FFD92F	#ff0000
+NIC795	Mollusk	NA	Tropical	23.83617	120.72563	Taiwan	#E5C494	#ff0000
+NIC796	Rotting_flower	NA	Tropical	23.83617	120.72563	Taiwan	#E5C494	#ff0000
+NIC96	Rotting_nut/pod/seed/fruit	NA	Tropical	4.08747	-52.67394	South America	#E78AC3	#ff0000
+QG1111	Rotting_flower	NA	Tropical	9.16835	-79.839279	Central America	#8DA0CB	#ff0000
+QG132	Rotting_nut/pod/seed/fruit	NA	Tropical	22.0804	-159.4124	Hawaii	#66C2A5	#ff0000
+QG2648	Bait	NA	Tropical	9.153933333	-79.83166667	Central America	#8DA0CB	#ff0000
+QG2663	Bait	NA	Tropical	9.153933333	-79.83166667	Central America	#8DA0CB	#ff0000
+QG2972	Vegetal_litter/mix	NA	Tropical	9.167433333	-79.8397	Central America	#8DA0CB	#ff0000
+QG3053	Rotting_nut/pod/seed/fruit	NA	Tropical	9.16484	-79.83659	Central America	#8DA0CB	#ff0000
+QG3825	Rotting_nut/pod/seed/fruit	NA	Tropical	10.43026	-84.00905	Central America	#8DA0CB	#ff0000
+QG3867	Rotting_nut/pod/seed/fruit	NA	Tropical	10.42361667	-84.00118611	Central America	#8DA0CB	#ff0000
+QG3874	Rotting_nut/pod/seed/fruit	NA	Tropical	10.44027	-84.01227	Central America	#8DA0CB	#ff0000
+QG3875	Rotting_nut/pod/seed/fruit	NA	Tropical	10.44027	-84.01227	Central America	#8DA0CB	#ff0000
+QG3932	Rotting_nut/pod/seed/fruit	NA	Tropical	13.225206	-59.588132	Caribbean	#FFD92F	#ff0000
+QG4131	Rotting_nut/pod/seed/fruit	22.3	AD	-21.17034722	148.5080417	Australia	#FC8D62	#ff8200
+QG700	Rotting_nut/pod/seed/fruit	NA	Tropical	9.145492913	-79.8261379	Central America	#8DA0CB	#ff0000
+QG761	Rotting_flower	NA	Tropical	9.161421	-79.837195	Central America	#8DA0CB	#ff0000
+QG776	Rotting_flower	NA	Tropical	9.160652	-79.820831	Central America	#8DA0CB	#ff0000
+QG786	Rotting_flower	NA	Tropical	9.14576403	-79.8544232	Central America	#8DA0CB	#ff0000
+QG788	Rotting_nut/pod/seed/fruit	NA	Tropical	9.151852	-79.853543	Central America	#8DA0CB	#ff0000
+QG797	Fungus	NA	Tropical	9.152688	-79.851539	Central America	#8DA0CB	#ff0000
+QG806	Rotting_nut/pod/seed/fruit	NA	Tropical	9.147185361	-79.8528469	Central America	#8DA0CB	#ff0000
+QG809	Rotting_flower	NA	Tropical	9.1491	-79.856143	Central America	#8DA0CB	#ff0000
+QG825	Rotting_flower	NA	Tropical	9.16485	-79.8391	Central America	#8DA0CB	#ff0000
+QG827	Rotting_flower	NA	Tropical	9.1537	-79.82607	Central America	#8DA0CB	#ff0000
+QG866	Rotting_nut/pod/seed/fruit	NA	Tropical	9.151852	-79.853543	Central America	#8DA0CB	#ff0000
+QG945	Rotting_flower	NA	Tropical	9.147419	-79.85312	Central America	#8DA0CB	#ff0000
+QG978	Rotting_flower	NA	Tropical	9.1491	-79.856143	Central America	#8DA0CB	#ff0000
+QG986	Rotting_flower	NA	Tropical	9.147419	-79.85312	Central America	#8DA0CB	#ff0000
+QG991	Rotting_nut/pod/seed/fruit	NA	Tropical	9.16163	-79.83895	Central America	#8DA0CB	#ff0000
+QX1795	Rotting_flower	NA	Tropical	20.9818	-156.5463	Hawaii	#66C2A5	#ff0000
+QX1796	Rotting_flower	NA	Tropical	20.8795	-156.1965	Hawaii	#66C2A5	#ff0000
+QX1803	Rotting_nut/pod/seed/fruit	NA	Tropical	20.72027	-156.44406	Hawaii	#66C2A5	#ff0000
+VSL2207	Rotting_stem	NA	KD	12.42865	75.7624	Asia	#399EB8	#8b3700
+VSL2209	Rotting_nut/pod/seed/fruit	NA	KD	12.3692	75.9012	Asia	#399EB8	#8b3700
+BRC20090	Compost	NA	Tropical	24.744819	121.747742	Taiwan	#E5C494	#ff0000
+BRC20098	Compost	NA	Tropical	25.04372222	121.6160639	Taiwan	#E5C494	#ff0000
+ECA1160	Rotting_nut/pod/seed/fruit	23.3	Tropical	21.34286	-157.8231	Hawaii	#66C2A5	#ff0000
+ECA1174	Rotting_nut/pod/seed/fruit	23.3	Tropical	20.0403	-155.442	Hawaii	#66C2A5	#ff0000
+ECA1411	Rotting_nut/pod/seed/fruit	25.4	Tropical	22.053192	-159.365224	Hawaii	#66C2A5	#ff0000
+ECA1431	Soil	25.7	Tropical	22.063133	-159.347149	Hawaii	#66C2A5	#ff0000
+ECA1507	Vegetal_litter/mix	20.2	Tropical	21.310911	-157.79492	Hawaii	#66C2A5	#ff0000
+ECA1563	Rotting_nut/pod/seed/fruit	21.1	Tropical	21.307381	-157.79664	Hawaii	#66C2A5	#ff0000
+ECA1657	Vegetal_litter/mix	19.3	Tropical	20.948692	-156.53654	Hawaii	#66C2A5	#ff0000
+ECA183	NA	NA	Tropical	21.258435	-157.766307	Hawaii	#66C2A5	#ff0000
+ECA185	NA	NA	Tropical	21.296233	-157.701988	Hawaii	#66C2A5	#ff0000
+ECA2083	Rotting_nut/pod/seed/fruit	21.4	Tropical	21.320797	-157.81977	Hawaii	#66C2A5	#ff0000
+ECA2115	Rotting_nut/pod/seed/fruit	17.2	Tropical	20.952098	-156.53317	Hawaii	#66C2A5	#ff0000
+ECA2425	Rotting_nut/pod/seed/fruit	NA	Tropical	20.038736	-155.44001	Hawaii	#66C2A5	#ff0000
+ECA2667	Rotting_nut/pod/seed/fruit	NA	Tropical	-26.36741111	152.5852889	Australia	#FC8D62	#ff0000
+ECA346	Rotting_flower	NA	Tropical	26.461525	-82.0554972	North America	#A65628	#ff0000
+EG6267	Rotting_nut/pod/seed/fruit	NA	Tropical	18.45	-66	Caribbean	#FFD92F	#ff0000
+EG6272	Rotting_nut/pod/seed/fruit	NA	Tropical	18.45	-66	Caribbean	#FFD92F	#ff0000
+JU1392	Rotting_nut/pod/seed/fruit	NA	Tropical	-22.916	-43.173	South America	#E78AC3	#ff0000
+JU1638	Soil	NA	Tropical	17.13768	-25.06689	Africa	#A6D854	#ff0000
+JU1795	Compost	NA	Tropical	-16.8	-151.5	Pacific	#611EA1	#ff0000
+JU1907	Rotting_nut/pod/seed/fruit	NA	Tropical	-17.495	145.612	Australia	#FC8D62	#ff0000
+JU2054	Rotting_nut/pod/seed/fruit	NA	Tropical	21.96385	-159.35838	Hawaii	#66C2A5	#ff0000
+JU2472	Rotting_stem	NA	Tropical	-12.732834	45.186209	Africa	#A6D854	#ff0000
+JU3202	Rotting_nut/pod/seed/fruit	NA	KD	13.02272	77.56866	Asia	#399EB8	#8b3700
+JU3207	Rotting_nut/pod/seed/fruit	NA	Tropical	13.07206	77.58014	Asia	#399EB8	#ff0000
+JU4042	Rotting_nut/pod/seed/fruit	NA	Tropical	21.03892	105.83122	Asia	#399EB8	#ff0000
+NIC1050	Rotting_nut/pod/seed/fruit	NA	Tropical	20.51328	-87.24718	Central America	#8DA0CB	#ff0000
+NIC1062	Vegetal_litter/mix	NA	Tropical	20.68576	-88.20927	Central America	#8DA0CB	#ff0000
+NIC1106	Rotting_nut/pod/seed/fruit	NA	Tropical	3.45893	-76.531944	South America	#E78AC3	#ff0000
+NIC119	Rotting_stem	NA	Tropical	16.1779	-61.6563	Caribbean	#FFD92F	#ff0000
+NIC1218	Rotting_nut/pod/seed/fruit	NA	Tropical	25.95224	119.9771	Asia	#399EB8	#ff0000
+NIC1302	Rotting_nut/pod/seed/fruit	NA	Tropical	3.616456026	-53.20972002	South America	#E78AC3	#ff0000
+NIC1533	Rotting_flower	NA	Tropical	-16.75706	49.993077	Africa	#A6D854	#ff0000
+NIC1607	Rotting_nut/pod/seed/fruit	NA	TD2	22.0861	120.84222	Taiwan	#E5C494	#ffdd02
+NIC17	Rotting_nut/pod/seed/fruit	NA	Tropical	-21.027	55.538	Africa	#A6D854	#ff0000
+NIC191	Rotting_nut/pod/seed/fruit	NA	Tropical	16.0455	-61.6938	Caribbean	#FFD92F	#ff0000
+NIC333	Rotting_nut/pod/seed/fruit	NA	Tropical	5.72705	-53.89122	South America	#E78AC3	#ff0000
+NIC343	Rotting_flower	NA	Tropical	5.41134	-53.65517	South America	#E78AC3	#ff0000
+NIC519	Rotting_nut/pod/seed/fruit	NA	TH	25.00739	121.900472	Taiwan	#E5C494	#aeb400
+NIC549	Rotting_nut/pod/seed/fruit	NA	Tropical	15.56923	-61.3744	Caribbean	#FFD92F	#ff0000
+NIC555	Arthropod	NA	Tropical	15.58933	-61.47222	Caribbean	#FFD92F	#ff0000
+NIC593	Rotting_nut/pod/seed/fruit	NA	Tropical	15.4071	-61.3453	Caribbean	#FFD92F	#ff0000
+NIC811	Rotting_flower	NA	Tropical	23.814330000000002	120.85649	Taiwan	#E5C494	#ff0000
+NIC883	Rotting_nut/pod/seed/fruit	NA	Tropical	23.67108	120.8	Taiwan	#E5C494	#ff0000
+NIC911	Rotting_flower	NA	Tropical	4.03721	-52.67052	South America	#E78AC3	#ff0000
+QG1126	Rotting_flower	NA	Tropical	9.16835	-79.839279	Central America	#8DA0CB	#ff0000
+QG2659	Bait	NA	Tropical	9.153933333	-79.83166667	Central America	#8DA0CB	#ff0000
+QG2893	Rotting_nut/pod/seed/fruit	NA	AD	-16.1026	145.4467333	Australia	#FC8D62	#ff8200
+QG2919	Vegetal_litter/mix	NA	AD	-20.28785	148.7653	Australia	#FC8D62	#ff8200
+QG2996	Rotting_nut/pod/seed/fruit	NA	Tropical	9.163766667	-79.8440167	Central America	#8DA0CB	#ff0000
+QG3025	Vegetal_litter/mix	NA	Tropical	9.1581	-79.8474333	Central America	#8DA0CB	#ff0000
+QG3032	Rotting_nut/pod/seed/fruit	NA	Tropical	9.163366667	-79.8447333	Central America	#8DA0CB	#ff0000
+QG3041	Rotting_nut/pod/seed/fruit	NA	Tropical	9.164216667	-79.8373667	Central America	#8DA0CB	#ff0000
+QG3056	Vegetal_litter/mix	NA	Tropical	9.1674	-79.83967	Central America	#8DA0CB	#ff0000
+QG3816	Rotting_flower	NA	Tropical	10.43803	-84.0112	Central America	#8DA0CB	#ff0000
+QG3851	Rotting_nut/pod/seed/fruit	NA	Tropical	10.41900556	-84.00699722	Central America	#8DA0CB	#ff0000
+QG3876	Rotting_nut/pod/seed/fruit	NA	Tropical	10.44027	-84.01227	Central America	#8DA0CB	#ff0000
+QG3925	Arthropod	NA	Tropical	13.233538	-59.587865	Caribbean	#FFD92F	#ff0000
+QG4064	Rotting_nut/pod/seed/fruit	21.7	AD	-21.1453727	148.4997337	Australia	#FC8D62	#ff8200
+QG4214	Rotting_nut/pod/seed/fruit	21.7	AD	-21.1448256	148.4984929	Australia	#FC8D62	#ff8200
+QG737	Rotting_nut/pod/seed/fruit	NA	Tropical	9.155514	-79.848903	Central America	#8DA0CB	#ff0000
+QG781	Rotting_nut/pod/seed/fruit	NA	Tropical	9.159031	-79.830326	Central America	#8DA0CB	#ff0000
+QG790	Rotting_nut/pod/seed/fruit	NA	Tropical	9.147185361	-79.8528469	Central America	#8DA0CB	#ff0000
+QG833	Rotting_flower	NA	Tropical	9.15388	-79.83167	Central America	#8DA0CB	#ff0000
+QG858	Rotting_nut/pod/seed/fruit	NA	Tropical	9.155694	-79.848988	Central America	#8DA0CB	#ff0000
+QG933	Rotting_nut/pod/seed/fruit	NA	Tropical	9.164456	-79.844623	Central America	#8DA0CB	#ff0000
+QG946	Rotting_flower	NA	Tropical	9.147419	-79.85312	Central America	#8DA0CB	#ff0000
+QG947	Rotting_nut/pod/seed/fruit	NA	Tropical	9.154377	-79.833165	Central America	#8DA0CB	#ff0000
+QG997	Rotting_flower	NA	Tropical	9.160461	-79.822633	Central America	#8DA0CB	#ff0000
+QG998	Rotting_flower	NA	Tropical	9.170573	-79.84316	Central America	#8DA0CB	#ff0000
+XZ1207	Rotting_nut/pod/seed/fruit	NA	Tropical	-23.892	-46.3326	South America	#E78AC3	#ff0000
+XZ1731	Rotting_nut/pod/seed/fruit	NA	Tropical	-22.9382	-46.5466	South America	#E78AC3	#ff0000
+XZ1732	Rotting_nut/pod/seed/fruit	NA	Tropical	-23.5707	-46.64471	South America	#E78AC3	#ff0000
+BRC20069	Rotting_nut/pod/seed/fruit	NA	Tropical	25.04655556	121.6149472	Taiwan	#E5C494	#ff0000
+BRC20073	Rotting_nut/pod/seed/fruit	NA	Tropical	25.04655556	121.6149472	Taiwan	#E5C494	#ff0000
+BRC20096	Compost	NA	Tropical	25.04372222	121.6160639	Taiwan	#E5C494	#ff0000
+BRC20099	Compost	NA	Tropical	25.043399	121.616268	Taiwan	#E5C494	#ff0000
+BRC20100	Rotting_flower	NA	Tropical	24.70731	121.738054	Taiwan	#E5C494	#ff0000
+BRC20242	Rotting_nut/pod/seed/fruit	NA	Tropical	23.836623	120.728049	Taiwan	#E5C494	#ff0000
+BRC20260	Rotting_nut/pod/seed/fruit	NA	Tropical	23.600208	120.883767	Taiwan	#E5C494	#ff0000
+BRC20401	Vegetal_litter/mix	NA	Tropical	25.017012	121.557477	Taiwan	#E5C494	#ff0000
+BRC20556	Vegetal_litter/mix	NA	Tropical	24.822538	121.73566	Taiwan	#E5C494	#ff0000
+ECA1143	Rotting_nut/pod/seed/fruit	23.3	Tropical	21.3419	-157.8099	Hawaii	#66C2A5	#ff0000
+ECA1423	Soil	25.7	Tropical	22.034251	-159.379145	Hawaii	#66C2A5	#ff0000
+ECA1439	Soil	26.7	Tropical	22.061908	-159.34675	Hawaii	#66C2A5	#ff0000
+ECA1509	Rotting_nut/pod/seed/fruit	20.4	Tropical	21.3184	-157.81864	Hawaii	#66C2A5	#ff0000
+ECA1521	Rotting_nut/pod/seed/fruit	20.5	Tropical	21.318231	-157.81974	Hawaii	#66C2A5	#ff0000
+ECA1555	Vegetal_litter/mix	22.4	Tropical	21.300119	-157.76264	Hawaii	#66C2A5	#ff0000
+ECA1559	Fungus	21.2	TH	21.401228	-157.88682	Hawaii	#66C2A5	#aeb400
+ECA1611	Vegetal_litter/mix	20.9	Tropical	21.317486	-157.81858	Hawaii	#66C2A5	#ff0000
+ECA1615	Vegetal_litter/mix	20.9	Tropical	21.317486	-157.81858	Hawaii	#66C2A5	#ff0000
+ECA162	Vegetal_litter/mix	NA	Tropical	20.79915	-156.03812	Hawaii	#66C2A5	#ff0000
+ECA176	NA	NA	Tropical	21.386338	-157.925536	Hawaii	#66C2A5	#ff0000
+ECA186	NA	NA	Tropical	21.303087	-157.827917	Hawaii	#66C2A5	#ff0000
+ECA2093	Rotting_nut/pod/seed/fruit	19.6	Tropical	20.948832	-156.53565	Hawaii	#66C2A5	#ff0000
+ECA2618	Rotting_nut/pod/seed/fruit	23.6	AD	-26.2619772	152.8296094	Australia	#FC8D62	#ff8200
+ECA2636	Rotting_nut/pod/seed/fruit	26.9	Tropical	-26.3674836	152.5852451	Australia	#FC8D62	#ff0000
+EG6274	Moss	NA	Tropical	-23.5	-46.7	South America	#E78AC3	#ff0000
+EG6275	Rotting_nut/pod/seed/fruit	NA	Tropical	-23.5	-46.7	South America	#E78AC3	#ff0000
+HPT24	Rotting_nut/pod/seed/fruit	NA	ID	-8.531795	116.239193	Pacific	#611EA1	#6a329f
+JU1341	Rotting_nut/pod/seed/fruit	NA	KD	8.7633	77.114	Asia	#399EB8	#8b3700
+JU1347	Vegetal_litter/mix	NA	Tropical	9.6	77.13	Asia	#399EB8	#ff0000
+JU1377	Rotting_flower	NA	Tropical	-21.0476	55.6905	Africa	#A6D854	#ff0000
+JU1378	Rotting_nut/pod/seed/fruit	NA	Tropical	-21.0478	55.6878	Africa	#A6D854	#ff0000
+JU1435	Rotting_nut/pod/seed/fruit	NA	Tropical	-21.05	55.27	Africa	#A6D854	#ff0000
+JU2457	Rotting_nut/pod/seed/fruit	NA	Temperate	-12.801653	-69.289488	South America	#E78AC3	#0000ff
+JU2836	Rotting_nut/pod/seed/fruit	NA	Tropical	20.66143	-105.253201	Central America	#8DA0CB	#ff0000
+MY539	Compost	NA	Tropical	54.3491	10.11505	Europe	#E41A1C	#ff0000
+NIC1057	Rotting_nut/pod/seed/fruit	NA	Tropical	20.48756	-87.72532	Central America	#8DA0CB	#ff0000
+NIC1104	Rotting_nut/pod/seed/fruit	NA	Tropical	3.638367	-76.198343	South America	#E78AC3	#ff0000
+NIC1528	Rotting_nut/pod/seed/fruit	NA	Tropical	-16.755721	49.99665	Africa	#A6D854	#ff0000
+NIC1529	Compost	NA	Tropical	-16.755873	49.996516	Africa	#A6D854	#ff0000
+NIC1562	Rotting_nut/pod/seed/fruit	NA	TH	25.00481	121.73369	Taiwan	#E5C494	#aeb400
+NIC1632	Rotting_nut/pod/seed/fruit	NA	Temperate	34.88358	135.81659	Pacific	#611EA1	#0000ff
+NIC19	Rotting_nut/pod/seed/fruit	NA	TD1	25.15219	121.54461	Taiwan	#E5C494	#f3c588
+NIC248	Rotting_nut/pod/seed/fruit	NA	Tropical	15.853547	-61.631073	Caribbean	#FFD92F	#ff0000
+NIC250	Rotting_nut/pod/seed/fruit	NA	Tropical	16.0207	-61.597	Caribbean	#FFD92F	#ff0000
+NIC309	Rotting_flower	NA	Tropical	5.53529	-53.56336	South America	#E78AC3	#ff0000
+NIC331	Rotting_nut/pod/seed/fruit	NA	Tropical	5.73057	-53.89241	South America	#E78AC3	#ff0000
+NIC552	Rotting_nut/pod/seed/fruit	NA	Tropical	15.56962	-61.37537	Caribbean	#FFD92F	#ff0000
+NIC60	Rotting_nut/pod/seed/fruit	NA	Tropical	5.07382	-52.69551	Cosmopolitan	gray30	#ff0000
+NIC61	Rotting_nut/pod/seed/fruit	NA	Tropical	5.07384	-52.69537	South America	#E78AC3	#ff0000
+NIC62	Rotting_nut/pod/seed/fruit	NA	Tropical	5.07358	-52.69523	South America	#E78AC3	#ff0000
+NIC777	Rotting_nut/pod/seed/fruit	NA	Tropical	15.5868	-61.47083	Caribbean	#FFD92F	#ff0000
+NIC821	Rotting_stem	NA	Tropical	23.60283	120.88416	Taiwan	#E5C494	#ff0000
+QG2683	Bait	NA	Tropical	9.153933333	-79.83166667	Central America	#8DA0CB	#ff0000
+QG2881	Rotting_nut/pod/seed/fruit	NA	Tropical	-16.8999	145.7489833	Australia	#FC8D62	#ff0000
+QG2883	Rotting_flower	NA	Tropical	-16.9001167	145.7495833	Australia	#FC8D62	#ff0000
+QG3030	Rotting_nut/pod/seed/fruit	NA	Tropical	9.1594	-79.8478833	Central America	#8DA0CB	#ff0000
+QG3034	Rotting_nut/pod/seed/fruit	NA	Tropical	9.163366667	-79.8447333	Central America	#8DA0CB	#ff0000
+QG3527	Rotting_flower	27.5	Tropical	10.42623333	-84.0126	Central America	#8DA0CB	#ff0000
+QG3783	Rotting_nut/pod/seed/fruit	NA	Tropical	10.4297	-84.00853	Central America	#8DA0CB	#ff0000
+QG3815	Rotting_nut/pod/seed/fruit	NA	Tropical	10.42361667	-84.00118611	Central America	#8DA0CB	#ff0000
+QG3823	Rotting_flower	25.1	Tropical	10.42540556	-84.00121667	Central America	#8DA0CB	#ff0000
+QG3861	Rotting_nut/pod/seed/fruit	NA	Tropical	10.42972	-84.00742	Central America	#8DA0CB	#ff0000
+QG3926	Arthropod	NA	Tropical	13.233413	-59.587901	Caribbean	#FFD92F	#ff0000
+QG3931	Mollusk	NA	Tropical	13.225422	-59.589477	Caribbean	#FFD92F	#ff0000
+QG3933	Soil	NA	Tropical	13.225497	-59.588268	Caribbean	#FFD92F	#ff0000
+QG4095	Fungus	22.2	AD	-21.16862222	148.5080167	Australia	#FC8D62	#ff8200
+QG4208	Rotting_nut/pod/seed/fruit	22.3	AD	-21.1695006	148.5079426	Australia	#FC8D62	#ff8200
+QG802	Rotting_flower	NA	Tropical	9.158057	-79.834221	Central America	#8DA0CB	#ff0000
+QG828	Rotting_flower	NA	Tropical	9.15885	-79.83537	Central America	#8DA0CB	#ff0000
+QG864	Rotting_nut/pod/seed/fruit	NA	Tropical	9.152583	-79.852998	Central America	#8DA0CB	#ff0000
+QG875	Rotting_nut/pod/seed/fruit	NA	Tropical	9.1543	-79.82672	Central America	#8DA0CB	#ff0000
+QG878	Rotting_flower	NA	Tropical	9.15383	-79.82763	Central America	#8DA0CB	#ff0000
+QG879	Rotting_flower	NA	Tropical	9.16152	-79.83633	Central America	#8DA0CB	#ff0000
+QG888	Rotting_flower	NA	Tropical	9.14576403	-79.8544232	Central America	#8DA0CB	#ff0000
+QG937	Rotting_nut/pod/seed/fruit	NA	Tropical	9.16936	-79.844397	Central America	#8DA0CB	#ff0000
+QG952	Rotting_flower	NA	Tropical	9.160461	-79.822633	Central America	#8DA0CB	#ff0000
+QG994	Rotting_nut/pod/seed/fruit	NA	Tropical	9.154377	-79.833165	Central America	#8DA0CB	#ff0000
+QR25	Soil	NA	Quebec	45.545448	-73.639076	Cosmopolitan	gray30	#ff037e
+QX1410	Rotting_flower	NA	Tropical	13.821844	-61.049778	Caribbean	#FFD92F	#ff0000
+QX1802	Rotting_nut/pod/seed/fruit	NA	Tropical	20.6299	-156.3948	Hawaii	#66C2A5	#ff0000
+QX1804	Rotting_flower	NA	Tropical	20.7894	-156.0043	Hawaii	#66C2A5	#ff0000
+XZ1212	Rotting_nut/pod/seed/fruit	NA	Tropical	-23.571	-46.647	South America	#E78AC3	#ff0000

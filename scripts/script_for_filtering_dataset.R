@@ -1,8 +1,4 @@
-##Using 4.4.1 R libs
-##Script used to generate supp table 1 for the briggsae BS manuscript
 
-##NOTE: Assays 1, 2, 3 are the same set of strains
-##NOTE: Assays 4 and 7 are the same set of strains
 
 rm(list = ls())
 
@@ -28,15 +24,15 @@ library(readr)
 
 
 ########Open file for assays 1, 2, and 7
-combined_df_1_2_7<-read.csv(file = "/home/njhaver4/vast-eande106/projects/Nikita/briggsae_GWAS_2025/2026_Fecundity_manuscript/raw_data/automation_raw_data_A_1_2_7.csv",header = TRUE,sep = ',')
-combined_df_3_4_5_6<-read.csv(file = "/home/njhaver4/vast-eande106/projects/Nikita/briggsae_GWAS_2025/2026_Fecundity_manuscript/raw_data/automation_raw_data_A_3_4_5_6.csv",header = TRUE,sep = ',')
+combined_df_1_2_7<-read.csv(file = "Desktop/2026_Briggsae_fecundity_manuscript/raw_data/automation_raw_data_A_1_2_7.csv",header = TRUE,sep = ',')
+combined_df_3_4_5_6<-read.csv(file = "Desktop/2026_Briggsae_fecundity_manuscript/raw_data/automation_raw_data_A_3_4_5_6.csv",header = TRUE,sep = ',')
 
 ##Open file that has information about saved replicates:
-saved_replicates <- read.csv("/home/njhaver4/vast-eande106/projects/Nikita/briggsae_GWAS_2025/2026_Fecundity_manuscript/raw_data/saved_replicates.csv", header = TRUE,sep = ',')
+saved_replicates <- read.csv("Desktop/2026_Briggsae_fecundity_manuscript/raw_data/saved_replicates.csv", header = TRUE,sep = ',')
 
 ##Open the file that has information about the problematic strains 
 ##The file also has info about substrate, geography, etc. 
-briggsae_WI<-read.csv(file = "/home/njhaver4/vast-eande106/projects/Nikita/briggsae_GWAS_2025/2026_Fecundity_manuscript/raw_data/Cbriggsae_WI_strain_info.csv",header = TRUE,sep = ',')
+briggsae_WI<-read.csv(file = "Desktop/2026_Briggsae_fecundity_manuscript/raw_data/Cbriggsae_WI_strain_info.csv",header = TRUE,sep = ',')
 
 briggsae_WI <- briggsae_WI %>%
   rename(Strain = strain)
@@ -49,14 +45,14 @@ briggsae_problematicstrains <- briggsae_problematicstrains %>%
   rename(Strain = strain)
 
 ##Open the file having Ryan's best mapping panel list of strains
-Ryan_25_outliers <- read.table("/vast/eande106/projects/Nikita/briggsae_GWAS_2025/2026_Fecundity_manuscript/raw_data/cb_allout25_strains.txt", header = FALSE, sep = "\t")
+Ryan_25_outliers <- read.table("Desktop/2026_Briggsae_fecundity_manuscript/raw_data/cb_allout25_strains.txt", header = FALSE, sep = "\t")
 
 ##Rename GXW0022 to GXW22
 Ryan_25_outliers <- Ryan_25_outliers %>%
   mutate(V1 = recode(V1, "GXW0022" = "GXW22"))
 
 # Open file that has relatedness groups information
-C_briggsae_relatedness_groups_Sheet1 <- read_csv("/vast/eande106/projects/Nikita/briggsae_GWAS_2025/2026_Fecundity_manuscript/raw_data/C.briggsae_relatednessgroups.csv")
+C_briggsae_relatedness_groups_Sheet1 <- read_csv("Desktop/2026_Briggsae_fecundity_manuscript/raw_data/C.briggsae_relatednessgroups.csv")
 
 C_briggsae_relatedness_groups_Sheet1 <- C_briggsae_relatedness_groups_Sheet1 %>%
   rename(Strain = isotype)
@@ -211,39 +207,6 @@ H2_step12 <- Vg_step12 / (Vg_step12 + Ve_step12)
 H2_step12
 ##0.265
 
-##Fit model for strain + assay
-model_1 <- mmer(
-  phenotype ~ 1,
-  random = ~ strain + Assay,
-  data = herit_df_step12
-)
-
-##Modeling:
-##Phenotype=overall mean+Strain+Assay+Residual
-##The model estimates how much of the variation in phenotype comes from:
-#Strain: differences among strains
-#Assay: differences among assays/experimental batches
-#Residual: everything else not explained by strain or assay
-#VP=VG+VAssay+VE
-
-### View model summary (optional check)
-summary(model_1)
-
-### Extract variance components
-vc_1 <- summary(model_1)$varcomp
-
-### Variance components
-Vg_1 <- vc_1["strain.phenotype-phenotype", "VarComp"]   # genetic variance
-Va_1 <- vc_1["Assay.phenotype-phenotype", "VarComp"]    # assay/batch variance
-Ve_1 <- vc_1["units.phenotype-phenotype", "VarComp"]    # residual variance
-
-### Broad-sense heritability
-H2 <- Vg_1 / (Vg_1 + Va_1 + Ve_1)
-H2
-#0.260
-##26.0% of the total phenotype variance is attributed
-##to differences among strains, with assay and residual variation included in the denominator.
-
 
 #############Step 3: Keeping replicates only have counts for all 5 days:#############
 df_filtered_5days <- df_filtered %>%
@@ -310,40 +273,6 @@ Ve_step3 <- vc_step3["units.phenotype-phenotype", "VarComp"]
 H2_step3 <- Vg_step3 / (Vg_step3 + Ve_step3)
 H2_step3
 ##0.317
-
-##Fit model for strain + assay
-model_3_1 <- mmer(
-  phenotype ~ 1,
-  random = ~ strain + Assay,
-  data = herit_df_step3
-)
-
-##Modeling:
-##Phenotype=overall mean+Strain+Assay+Residual
-##The model estimates how much of the variation in phenotype comes from:
-#Strain: differences among strains
-#Assay: differences among assays/experimental batches
-#Residual: everything else not explained by strain or assay
-#VP=VG+VAssay+VE
-
-### View model summary (optional check)
-summary(model_3_1)
-
-### Extract variance components
-vc_3_1 <- summary(model_3_1)$varcomp
-
-### Variance components
-Vg_3_1 <- vc_3_1["strain.phenotype-phenotype", "VarComp"]   # genetic variance
-Va_3_1 <- vc_3_1["Assay.phenotype-phenotype", "VarComp"]    # assay/batch variance
-Ve_3_1 <- vc_3_1["units.phenotype-phenotype", "VarComp"]    # residual variance
-
-### Broad-sense heritability
-H2 <- Vg_3_1 / (Vg_3_1 + Va_3_1 + Ve_3_1)
-H2
-#0.313
-##31.3% of the total phenotype variance is attributed
-##to differences among strains, with assay and residual variation included in the denominator.
-
 
 #############Step 4: Saved replicates analysis#############
 ##Starting from saving replicates that were stuck in the water droplets from A5.
@@ -448,39 +377,6 @@ H2_step4 <- Vg_step4 / (Vg_step4 + Ve_step4)
 H2_step4
 ##0.325
 
-##Fit model for strain + assay ##This part is not working. it is crashing. so I am not running it
-#model_4_1 <- mmer(
- # phenotype ~ 1,
- # random = ~ strain + Assay,
-#  data = herit_df_step4
-#)
-
-##Modeling:
-##Phenotype=overall mean+Strain+Assay+Residual
-##The model estimates how much of the variation in phenotype comes from:
-#Strain: differences among strains
-#Assay: differences among assays/experimental batches
-#Residual: everything else not explained by strain or assay
-#VP=VG+VAssay+VE
-
-### View model summary (optional check)
-#summary(model_4_1)
-
-### Extract variance components
-#vc_4_1 <- summary(model_4_1)$varcomp
-
-### Variance components
-#Vg_4_1 <- vc_4_1["strain.phenotype-phenotype", "VarComp"]   # genetic variance
-#Va_4_1 <- vc_4_1["Assay.phenotype-phenotype", "VarComp"]    # assay/batch variance
-#Ve_4_1 <- vc_4_1["units.phenotype-phenotype", "VarComp"]    # residual variance
-
-### Broad-sense heritability
-#H2 <- Vg_4_1 / (Vg_4_1 + Va_4_1 + Ve_4_1)
-#H2
-#
-##xx.xxx% of the total phenotype variance is attributed
-##to differences among strains, with assay and residual variation included in the denominator.
-
 
 #############Step 5: BS>30 on day 5 analysis#############
 
@@ -549,7 +445,6 @@ replicate_counts <- rep_dist %>%
   summarise(n_strains = n(), .groups = "drop")
 
 
-
 ##Heritability##
 herit_df_step5 <- cleaned_total_counts_saved_BSmorehtan30_analysis %>%
   dplyr::rename(
@@ -581,38 +476,6 @@ H2_step5 <- Vg_step5 / (Vg_step5 + Ve_step5)
 H2_step5
 ##0.325
 
-##Fit model for strain + assay ##This step is not running 
-#model_5_1 <- mmer(
- # phenotype ~ 1,
-  #random = ~ strain + Assay,
- # data = herit_df_step5
-#)
-
-##Modeling:
-##Phenotype=overall mean+Strain+Assay+Residual
-##The model estimates how much of the variation in phenotype comes from:
-#Strain: differences among strains
-#Assay: differences among assays/experimental batches
-#Residual: everything else not explained by strain or assay
-#VP=VG+VAssay+VE
-
-### View model summary (optional check)
-#summary(model_5_1)
-
-### Extract variance components
-#vc_5_1 <- summary(model_5_1)$varcomp
-
-### Variance components
-#Vg_5_1 <- vc_5_1["strain.phenotype-phenotype", "VarComp"]   # genetic variance
-#Va_5_1 <- vc_5_1["Assay.phenotype-phenotype", "VarComp"]    # assay/batch variance
-#Ve_5_1 <- vc_5_1["units.phenotype-phenotype", "VarComp"]    # residual variance
-
-### Broad-sense heritability
-#H2 <- Vg_5_1 / (Vg_5_1 + Va_5_1 + Ve_5_1)
-#H2
-##
-##xx.xxx% of the total phenotype variance is attributed
-##to differences among strains, with assay and residual variation included in the denominator.
 
 #############Step 6: Only keep strains that have 5 or more replicates#############
 
@@ -850,9 +713,12 @@ final_processed_data_2 <- final_processed_data_2 %>%
     by = "Strain"
   )
 
+##Lat and long info is present in two columns. Remove one column:
+final_processed_data_2  <- final_processed_data_2  %>%
+  select(-latitude, -longitude)
 
 ##This is supplementary table S1
-write_tsv(final_processed_data_2, "/vast/eande106/projects/Nikita/briggsae_GWAS_2025/2026_Fecundity_manuscript/processed_data/tableS1.tsv")
+write_tsv(final_processed_data_2, "Desktop/2026_Briggsae_fecundity_manuscript/processed_data/tableS1.tsv")
 
 
 ##heritability
@@ -907,28 +773,6 @@ df_filtered_removeproblematic %>%
   group_by(Assay) %>%
   summarise(n_strains = n_distinct(Strain), .groups = "drop")
 
-##Add columns for latitude, longitude, substrate 
-df_filtered_removeproblematic <- df_filtered_removeproblematic %>%
-  left_join(
-    briggsae_WI %>%
-      dplyr::select(Strain, latitude, longitude, substrate, substrate_temp),
-    by = "Strain"
-  )
-
-##Add columns for relatedness group, geography, abslat, etc
-C_briggsae_relatedness_groups_Sheet1 <- C_briggsae_relatedness_groups_Sheet1 %>%
-  dplyr::rename(
-    relatedness_group = `relatedness group`,
-    relatedness_group_color = `relatedness group color`
-  )
-
-df_filtered_removeproblematic <- df_filtered_removeproblematic %>%
-  left_join(
-    C_briggsae_relatedness_groups_Sheet1 %>%
-      dplyr::select(Strain, relatedness_group, lat, long, geo, geo_color, abslat, relatedness_group_color),
-    by = "Strain"
-  )
-
 df_strain_avg_step8 <- df_filtered_removeproblematic %>%
   group_by(Strain) %>%
   summarise(
@@ -936,6 +780,24 @@ df_strain_avg_step8 <- df_filtered_removeproblematic %>%
     n_reps = n(),
     .groups = "drop"
   )
+
+
+##To make Supplementary table S3
+Supp_tableS3 <- df_filtered_removeproblematic %>%
+  select(
+    Strain,
+    substrate,
+    substrate_temp,
+    relatedness_group,
+    lat,
+    long,
+    geo,
+    geo_color,
+    relatedness_group_color
+  ) %>%
+  distinct(Strain, .keep_all = TRUE)
+
+write_tsv(Supp_tableS3, "Desktop/2026_Briggsae_fecundity_manuscript/processed_data/tableS3.tsv")
 
 
 ##Heritability##

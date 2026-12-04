@@ -51,7 +51,7 @@ The following scripts were used to generate the supplementary figures:
 
 ## Data Processing
 
-- `script_for_filtering_dataset.R` – Contains the script used for filtering and processing the fecundity dataset before downstream analyses.
+- `script_for_filtering_dataset.R` – Contains the script used for filtering and processing the fecundity dataset for downstream analyses.
 
 ## Functional Enrichment
 

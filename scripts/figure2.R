@@ -29,12 +29,12 @@ library(ggplot2)
 library(patchwork)
 library(grid)
 
-data <- read.delim("/vast/eande106/projects/Nikita/briggsae_GWAS_2025/2026_Fecundity_manuscript/processed_data/311strains_avgBS_A3567_4_1_.tsv")
-data_repwise <- read.delim("/vast/eande106/projects/Nikita/briggsae_GWAS_2025/2026_Fecundity_manuscript/processed_data/311strains_avgBS_A3567_4_1_repwise.tsv")
+data <- read.delim("Desktop/2026_Briggsae_fecundity_manuscript/processed_data/311strains_avgBS_A3567_4_1_.tsv")
+data_repwise <- read.delim("Desktop/2026_Briggsae_fecundity_manuscript/processed_data/311strains_avgBS_A3567_4_1_repwise.tsv")
 
 
 #load Briggsaw WI information to get substrate info
-briggsae_WI_strain_info <- read.csv("/vast/eande106/projects/Nikita/briggsae_GWAS_2025/2026_Fecundity_manuscript/raw_data/Cbriggsae_WI_strain_info.csv")
+briggsae_WI_strain_info <- read.csv("Desktop//2026_Briggsae_fecundity_manuscript/raw_data/Cbriggsae_WI_strain_info.csv")
 
 
 ###Rename stain in briggsae_WI_strain_info
@@ -157,7 +157,8 @@ p_a <- ggplot(
   ) +
   
   scale_y_continuous(
-    limits = c(0, NA),
+    limits = c(0, 300),
+    breaks = seq(0, 300, 100),
     expand = expansion(mult = c(0, 0.10))
   ) +
   #scale_y_continuous(
@@ -179,12 +180,13 @@ p_a <- ggplot(
     axis.text.y = element_text(size = 12),
     axis.title.x = element_text(size = 12),
     axis.title.y = element_text(size = 12),
-    legend.title = element_blank(),
+    legend.title = element_text(size = 12),
     legend.position = "right"
   ) +
   labs(
     x = "Strain",
-    y = "Fecundity"
+    y = "Fecundity", 
+    fill = "Relatedness group"
   )
 
 p_a
@@ -226,7 +228,8 @@ p_b <- ggplot(
     values = geography_colors
   ) +
   scale_y_continuous(
-    limits = c(0, NA),
+    limits = c(0, 300),
+    breaks = seq(0, 300, 100),
     expand = expansion(mult = c(0, 0.10))
   ) +
   scale_x_discrete(
@@ -245,12 +248,13 @@ p_b <- ggplot(
     axis.text.y = element_text(size = 12),
     axis.title.x = element_text(size = 12),
     axis.title.y = element_text(size = 12),
-    legend.title = element_blank(),
+    legend.title = element_text(size = 12),,
     legend.position = "right"
   ) +
   labs(
     x = "Strain",
-    y = "Fecundity"
+    y = "Fecundity",
+    fill = "geo"
   )
 
 p_b
@@ -272,12 +276,14 @@ df_summary <- df_summary %>%
   )
 
 
+df_summary$substrate <- gsub("_", " ", df_summary$substrate)
+
 p_c <- ggplot(
   df_summary,
   aes(
     x = factor(strain, levels = strain_order),
     y = mean_fec,
-    fill = substrate_num
+    fill = substrate
   )
 ) +
   geom_col(
@@ -296,8 +302,13 @@ p_c <- ggplot(
   #scale_fill_manual(
     #values = geography_colors
   #) +
+  #scale_y_continuous(
+   # limits = c(0, NA),
+  #  expand = expansion(mult = c(0, 0.10))
+ # ) +
   scale_y_continuous(
-    limits = c(0, NA),
+    limits = c(0, 300),
+    breaks = seq(0, 300, 100),
     expand = expansion(mult = c(0, 0.10))
   ) +
   scale_x_discrete(
@@ -316,12 +327,13 @@ p_c <- ggplot(
     axis.text.y = element_text(size = 12),
     axis.title.x = element_text(size = 12),
     axis.title.y = element_text(size = 12),
-    legend.title = element_blank(),
+    legend.title = element_text(size = 12),
     legend.position = "right"
   ) +
   labs(
     x = "Strain",
-    y = "Fecundity"
+    y = "Fecundity",
+    fill = "substrate"
   )
 
 p_c
@@ -397,10 +409,15 @@ p_d <- ggplot(
     #label = sprintf("R² = %.3f", r2),
     label = sprintf("Spearman's \u03C1 = %.3f", rho_lat),
     hjust = 1.1,
-    vjust = 1.5,
+    vjust = 1.2,
     family = "Helvetica",
     size = 3,
     color = "black"
+  ) +
+  scale_y_continuous(
+    limits = c(0, 300),
+    breaks = seq(0, 300, 100),
+    expand = expansion(mult = c(0, 0.10))
   ) +
   labs(
     x = "Absolute latitude",
@@ -504,10 +521,15 @@ p_e <- ggplot(
     #label = sprintf("R² = %.3f", r2_long),
     label = sprintf("Spearman's \u03C1 = %.3f", abs(rho_lon)),
     hjust = 1.1,
-    vjust = 1.5,
+    vjust = 1.2,
     family = "Helvetica",
     size = 3,
     color = "black"
+  ) + 
+  scale_y_continuous(
+    limits = c(0, 300),
+    breaks = seq(0, 300, 100),
+    expand = expansion(mult = c(0, 0.10))
   ) +
   
   # Axis labels
@@ -612,15 +634,19 @@ p_temp <- ggplot(
     #label = sprintf("R² = %.3f", r2_temp),
     label = sprintf("Spearman's \u03C1 = %.3f", abs(rho_temp)),
     hjust = 1.1,
-    vjust = 1.5,
+    vjust = 1.2,
     family = "Helvetica",
     size = 3,
     color = "black"
   ) +
-  
+  scale_y_continuous(
+    limits = c(0, 300),
+    breaks = seq(0, 300, 100),
+    expand = expansion(mult = c(0, 0.10))
+  ) +
   # Axis labels
   labs(
-    x = "Substrate temperature",
+    x = "Substrate temperature (°C)",
     y = "Fecundity"
   ) +
   
@@ -668,7 +694,7 @@ small_theme <- theme(
   
   # Smaller, more compact legends
   legend.text = element_text(size = 11, color = "black"),
-  legend.title = element_blank(),
+  legend.title = element_text(size = 12, color = "black"),
   legend.key.size = unit(0.25, "cm"),
   legend.key.width = unit(0.25, "cm"),
   legend.key.height = unit(0.25, "cm"),
@@ -698,7 +724,8 @@ p_a2 <- p_a + small_theme +
     #axis.title.x = element_blank()
   )  +
   labs(
-    x = "Strain"
+    x = "Strain",
+    fill = "Relatedness group"
   )
 
 p_b2 <- p_b + small_theme +
@@ -708,7 +735,8 @@ p_b2 <- p_b + small_theme +
  #   axis.title.x = element_blank()
   )  +
   labs(
-    x = "Strain"
+    x = "Strain",
+    fill = "Geography"
   )
 
 p_c2 <- p_c +
@@ -718,7 +746,8 @@ p_c2 <- p_c +
     axis.ticks.x = element_blank()
   ) +
   labs(
-    x = "Strain"
+    x = "Strain",
+    fill = "Substrate"
   )
 
 # Remove fixed square aspect ratio from scatter plots
@@ -737,6 +766,7 @@ p_f2 <- p_temp + small_theme +
 
 # Panel A: Relatedness group
 p_a2 <- p_a2 +
+  labs(fill = "Relatedness group") +
   guides(
     fill = guide_legend(nrow = 2, byrow = TRUE),
     color = guide_legend(nrow = 2, byrow = TRUE)
@@ -745,11 +775,15 @@ p_a2 <- p_a2 +
     legend.position = "bottom",
     legend.direction = "horizontal",
     legend.text = element_text(
-      family = "helvetica",
+      family = "Helvetica",
       size = 11,
       color = "black"
     ),
-    legend.title = element_blank(),
+    legend.title = element_text(
+      family = "Helvetica",
+      size = 12,
+      color = "black"
+    ),
     legend.key.size = unit(0.2, "cm"),
     legend.spacing.x = unit(0.08, "cm"),
     legend.spacing.y = unit(0.02, "cm"),
@@ -757,9 +791,11 @@ p_a2 <- p_a2 +
     legend.margin = margin(0, 0, 0, 0),
     legend.box.margin = margin(0, 0, 0, 0)
   )
+p_a2
 
 # Panel B: Geography
 p_b2 <- p_b2 +
+  labs(fill = "Geography") +
   guides(
     fill = guide_legend(nrow = 2, byrow = TRUE),
     color = guide_legend(nrow = 2, byrow = TRUE)
@@ -772,7 +808,11 @@ p_b2 <- p_b2 +
       size = 11,
       color = "black"
     ),
-    legend.title = element_blank(),
+    legend.title = element_text(
+      family = "Helvetica",
+      size = 12,
+      color = "black"
+    ),
     legend.key.size = unit(0.2, "cm"),
     legend.spacing.x = unit(0.08, "cm"),
     legend.spacing.y = unit(0.02, "cm"),
@@ -780,22 +820,28 @@ p_b2 <- p_b2 +
     legend.margin = margin(0, 0, 0, 0),
     legend.box.margin = margin(0, 0, 0, 0)
   )
+p_b2
 
 # Panel C: Substrate
 p_c2 <- p_c2 +
+  labs(fill = "Substrate") +
   guides(
-    fill = guide_legend(nrow = 2, byrow = TRUE),
-    color = guide_legend(nrow = 2, byrow = TRUE)
+    fill = guide_legend(nrow = 3, byrow = TRUE),
+    color = guide_legend(nrow = 3, byrow = TRUE)
   ) +
   theme(
     legend.position = "bottom",
     legend.direction = "horizontal",
     legend.text = element_text(
-      family = "helvetica",
+      family = "Helvetica",
       size = 11,
       color = "black"
     ),
-    legend.title = element_blank(),
+    legend.title = element_text(
+      family = "Helvetica",
+      size = 12,
+      color = "black"
+    ),
     legend.key.size = unit(0.2, "cm"),
     legend.spacing.x = unit(0.08, "cm"),
     legend.spacing.y = unit(0.02, "cm"),
@@ -804,7 +850,7 @@ p_c2 <- p_c2 +
     legend.box.margin = margin(0, 0, 0, 0)
   )
 
-
+p_c2
 # ============================================================
 # Combine all six panels
 # ============================================================
@@ -841,6 +887,6 @@ F.
 
 # Display figure
 combined_plot
-ggsave("/vast/eande106/projects/Nikita/briggsae_GWAS_2025/2026_Fecundity_manuscript/plots/figure2.tif",
+ggsave("Desktop/2026_Briggsae_fecundity_manuscript/plots/figure2.tif",
        plot = combined_plot, width = 7.5, height = 9, dpi = 350, units = "in", bg = "white")
 

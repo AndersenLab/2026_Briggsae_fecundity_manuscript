@@ -19,7 +19,7 @@ library(ggbeeswarm)
 
 # Load data
 gwas_raw <- read_tsv(
-  "/vast/eande106/projects/Nikita/briggsae_GWAS_2025/2026_Fecundity_manuscript/processed_data/nemascan/20260903_1//avg_BS/gwa/inbred/avg_BS_inbred.gwa",
+  "Desktop/2026_Briggsae_fecundity_manuscript/processed_data/nemascan/20260903_1//avg_BS/gwa/inbred/avg_BS_inbred.gwa",
   col_types = cols()
 )
 
@@ -35,7 +35,7 @@ gwas_raw <- gwas_raw %>%
 
 
 qtl_peaks <- read_tsv(
-  "/vast/eande106/projects/Nikita/briggsae_GWAS_2025/2026_Fecundity_manuscript/processed_data/nemascan/20260903_1/avg_BS/gwa/inbred/avg_BS_inbred_qtl.tsv"
+  "Desktop/2026_Briggsae_fecundity_manuscript/processed_data/nemascan/20260903_1/avg_BS/gwa/inbred/avg_BS_inbred_qtl.tsv"
 )
 
 
@@ -47,7 +47,7 @@ region_end   <- qtl_chrX$endPOS  / 1e6
 
 
 # Load brood size mapping
-d.all <- fread("/vast/eande106/projects/Nikita/briggsae_GWAS_2025/2026_Fecundity_manuscript/processed_data/nemascan/20260903_1/avg_BS/gwa/inbred/avg_BS_inbred.gwa") 
+d.all <- fread("Desktop/2026_Briggsae_fecundity_manuscript//processed_data/nemascan/20260903_1/avg_BS/gwa/inbred/avg_BS_inbred.gwa") 
 d.all <- d.all %>% 
   mutate(
     CHROM = CHR,
@@ -73,7 +73,7 @@ BF <- -log10(0.05 / nrow(d.all %>% distinct(marker)))
 
 # Load independent test count from NemaScan
 total_independent_tests <- read.table(
-  "/vast/eande106/projects/Nikita/briggsae_GWAS_2025/2026_Fecundity_manuscript/processed_data/nemascan//20260903_1/independent_tests.txt"
+  "Desktop/2026_Briggsae_fecundity_manuscript/processed_data/nemascan//20260903_1/independent_tests.txt"
 )
 EIGEN <- -log10(0.05 / total_independent_tests[[1]])
 
@@ -143,11 +143,11 @@ manhattan_plot
 # Panel B P x G
 #────────────────────────────────────────────────
 #  load your trait data file
-bs_trait_data <- read_tsv("/vast/eande106/projects/Nikita/briggsae_GWAS_2025/2026_Fecundity_manuscript/processed_data/262strains_avgBS_A3567_4_1_gwasmapping.tsv")
-genotype_matrix <-read_tsv ("/vast/eande106/projects/Nikita/briggsae_GWAS_2025/2026_Fecundity_manuscript/processed_data/nemascan/20260903_1/genotype_matrix.tsv")
-avg_bs_inbred_qtl <- read_tsv("/vast/eande106/projects/Nikita/briggsae_GWAS_2025/2026_Fecundity_manuscript/processed_data/nemascan/20260903_1/avg_BS/gwa/inbred/avg_BS_inbred_qtl.tsv")
+bs_trait_data <- read_tsv("Desktop/2026_Briggsae_fecundity_manuscript//processed_data/262strains_avgBS_A3567_4_1_gwasmapping.tsv")
+genotype_matrix <-read_tsv ("Desktop/2026_Briggsae_fecundity_manuscript//processed_data/nemascan/20260903_1/genotype_matrix.tsv")
+avg_bs_inbred_qtl <- read_tsv("Desktop/2026_Briggsae_fecundity_manuscript//processed_data/nemascan/20260903_1/avg_BS/gwa/inbred/avg_BS_inbred_qtl.tsv")
 peak_snp <- qtl_chrX$marker   
-C_briggsae_relatedness_groups_Sheet1 <- read_csv("/vast/eande106/projects/Nikita/briggsae_GWAS_2025/2026_Fecundity_manuscript/raw_data/C.briggsae_relatednessgroups.csv")
+C_briggsae_relatedness_groups_Sheet1 <- read_csv("Desktop/2026_Briggsae_fecundity_manuscript/raw_data/C.briggsae_relatednessgroups.csv")
 
 ###Rename stain in bs_trait_data
 bs_trait_data <- bs_trait_data %>%
@@ -237,7 +237,7 @@ wilcox.test(
 #────────────────────────────────────────────────
 # Panel C gene plot
 #────────────────────────────────────────────────
-fine_mapping <- read_tsv ("/vast/eande106/projects/Nikita/briggsae_GWAS_2025/2026_Fecundity_manuscript/processed_data/nemascan/20260903_1/avg_BS/fine_mapping/inbred/X_14531153_18159901/avg_BS_inbred_X_14531153_18159901.annotated.gwa")
+fine_mapping <- read_tsv ("Desktop/2026_Briggsae_fecundity_manuscript/processed_data/nemascan/20260903_1/avg_BS/fine_mapping/inbred/X_14531153_18159901/avg_BS_inbred_X_14531153_18159901.annotated.gwa")
 #############Gene plot
 plot_gene <- function(fine_mapping, qtl_row, method) {
   
@@ -251,8 +251,7 @@ plot_gene <- function(fine_mapping, qtl_row, method) {
         CONSEQUENCE %in% c(
           "Intronic",
           "3'-UTR",
-          "5'-UTR",
-          "Splice region"
+          "5'-UTR"
         ) ~ "Genic Non-coding",
         
         CONSEQUENCE %in% c(
@@ -260,7 +259,8 @@ plot_gene <- function(fine_mapping, qtl_row, method) {
           "Stop gained",
           "Stop lost",
           "Start lost",
-          "Nonframeshift deletion"
+          "Nonframeshift deletion",
+          "Splice region"
         ) ~ "Coding-change",
         
         CONSEQUENCE == "Synonymous" ~ "Synonymous",
@@ -305,10 +305,10 @@ plot_gene <- function(fine_mapping, qtl_row, method) {
         "Synonymous"
       ),
       labels = c(
-        "1", ## this was "Intergenic"
-        "2", ## this was "Genic Non-coding"
-        "3", ##this was "Coding-\nchange"
-        "4" ##this was "Synonymous"
+        "Intergenic",
+        "Genic non-coding",
+        "Coding change",
+        "Synonymous"
       ),
       name = "Consequence"
     ) +
@@ -421,13 +421,17 @@ pB
 # Panel C: Fine-mapping / functional consequence plot
 pC <- p_gene +
   theme_common +
+  guides(
+    fill = guide_legend(nrow = 2, byrow = TRUE),
+    color = guide_legend(nrow = 2, byrow = TRUE)
+  ) +
   theme(
     legend.position = "top",
     legend.direction = "horizontal",
     legend.box = "horizontal"
   )
-pC
 
+pC
 # ─────────────────────────────────────────────
 # Assemble the three panels
 # ─────────────────────────────────────────────
@@ -457,7 +461,7 @@ combined_figure <- (
 combined_figure
 
 
-ggsave("/vast/eande106/projects/Nikita/briggsae_GWAS_2025/2026_Fecundity_manuscript/plots/figure3.tif",
+ggsave("Desktop/2026_Briggsae_fecundity_manuscript/plots/figure3.tif",
        plot = combined_figure, width = 7.5, height = 6, dpi = 350, units = "in", bg = "white")
 
 

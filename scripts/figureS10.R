@@ -1,438 +1,271 @@
-
+#!/usr/bin/env Rscript
 rm(list = ls())
-library(dplyr)
-library(tidyr)
-library(ggplot2)
-library(stringr)
-library(readr)
-library(glue)
-library(purrr)
-#library(ggbeeswarm)
-library(ggrepel)
-library(dplyr)
-#install.packages("emmeans")
-library(emmeans)
-library(patchwork)
-#install.packages("cowplot")
-library(cowplot)
-# load relatedness groups 
-C_briggsae_relatedness_groups_Sheet1 <- read_csv("/vast/eande106/projects/Nikita/briggsae_GWAS_2025/2026_Fecundity_manuscript/raw_data/C.briggsae_relatednessgroups.csv")
+suppressPackageStartupMessages({
+  library(tidyverse)
+  library(data.table)
+  library(patchwork)
+  library(ggbeeswarm)
+  library(ggrepel)
+  library(glue)
+  library(ggnewscale)
+})
 
-#  load your trait data file
-bs_trait_data <- read_tsv("/vast/eande106/projects/Nikita/briggsae_GWAS_2025/2026_Fecundity_manuscript/processed_data/262strains_avgBS_A3567_4_1_gwasmapping.tsv")
-genotype_matrix <-read_tsv ("/vast/eande106/projects/Nikita/briggsae_GWAS_2025/2026_Fecundity_manuscript/processed_data/nemascan/20260903_1/genotype_matrix.tsv")
-avg_bs_inbred_qtl <- read_tsv("/vast/eande106/projects/Nikita/briggsae_GWAS_2025/2026_Fecundity_manuscript/processed_data/nemascan/20260903_1/avg_BS/gwa/inbred/avg_BS_inbred_qtl.tsv")
-
-#load Briggsaw WI information to get substrate info
-briggsae_WI_strain_info <- read.csv("/vast/eande106/projects/Nikita/briggsae_GWAS_2025/2026_Fecundity_manuscript/raw_data/Cbriggsae_WI_strain_info.csv")
-
-
-###Rename the column isotype to strain in the C_briggsae_relatedness_groups_Sheet1
-C_briggsae_relatedness_groups_Sheet1 <- C_briggsae_relatedness_groups_Sheet1 %>%
-  rename(strain = isotype)  %>%
-  rename(relatedness_group = 'relatedness group') %>%
-  rename(relatedness_group_color = 'relatedness group color')
-
-
-###Rename stain in bs_trait_data
-bs_trait_data <- bs_trait_data %>%
-  rename(strain = Strain) %>%
-  mutate(strain = recode(strain, "PB420" = "AF16"))
-
-
-#####For QTL on left arm#####:
-filtered_df_qtl_X<- genotype_matrix %>%
-  filter(CHROM == "X", POS == 16163640)
-
-strain_df_qtl_X <- filtered_df_qtl_X %>%
-  pivot_longer(
-    cols = -(CHROM:ALT),
-    names_to = "strain",
-  )
-
-combined_data_qtl_X <- merge(bs_trait_data, strain_df_qtl_X, by = "strain") %>%
-  mutate(
-    allele = factor(dplyr::recode(as.character(value), "-1" = "REF", "1" = "ALT"), levels = c("REF", "ALT")),
-    value = avg_BS
-  )
-
-combined_data_qtl_X %>%
-  count(allele)
-##REF: 206 
-##ALT: 56
-
-##Combine datasets
-master_data <- left_join(
-  combined_data_qtl_X,
-  C_briggsae_relatedness_groups_Sheet1,
-  by = "strain"
-) 
-
-master_data_subs <- 
-  left_join(
-  master_data,
-  briggsae_WI_strain_info,
-  by = "strain"
-)
-
-
-
-########### Phenotype-by-Genotype by relatedness##########
-#
-#. PANEL A
-#
-########## Phenotype-by-Genotype by relatedness###########
-COLOR_MAP_2 <- with(
-  master_data %>% distinct(relatedness_group, relatedness_group_color),
-  setNames(relatedness_group_color, relatedness_group)
-)
-
-#Plot
-p_relatedness <- master_data %>%
-  filter(!is.na(allele)) %>%
-  # Ensure allele is a factor for consistent x-axis ordering
-  mutate(allele = factor(allele)) %>% 
-  ggplot(aes(x = allele, y = value)) +
-  
-  geom_boxplot(
-    fill = "white",      # White fill looks cleaner with jittered points
-    color = "black",
-    linewidth = 0.6,     # Slightly thicker lines
-    width = 0.4,
-    outlier.shape = NA,
-    alpha = 0.5
-  ) +
-  
-  geom_jitter(
-    aes(
-      fill = relatedness_group,
-      color = relatedness_group
-    ),
-    position = position_jitter(width = 0.12, height = 0),
-    size = 0.45,
-    shape = 21,
-    alpha = 0.6
-  ) +
-  
-  scale_fill_manual(
-    values = COLOR_MAP_2,
-    name = "Relatedness"
-  ) +
-  
-  scale_color_manual(
-    values = COLOR_MAP_2,
-    guide = "none"
-  ) +
-  
-  scale_y_continuous(expand = expansion(mult = c(0.05, 0.1))) + # Adds breathing room at top
-  
-  labs(
-    x = "Genotype", 
-    y = "Lifetime Fecundity", # Title case
-    fill = "Relatedness"      # Clean legend title
-  ) +
-  
-  theme_classic() + # Removes gridlines and border for a clean look
-  theme(
-    # Text sizing for 1-column or 2-column prints
-    axis.text.x = element_text(size = 11, color = "black", face = "italic"), # Italicized for alleles
-    axis.text.y = element_text(size = 11, color = "black"),
-    axis.title = element_text(size = 12, face = "bold"),
-    legend.position = "right",
-    legend.title = element_text(size = 12, face = "bold"),
-    legend.text = element_text(size = 11),
-    axis.line = element_line(linewidth = 0.6),
-    axis.ticks = element_line(linewidth = 0.6)
-  )
-
-# Display plot
-p_relatedness
-
-#ANOVA
-model <- lm(
-  value ~ allele * relatedness_group,
-  data = master_data
-)
-
-anova(model)
-
-
-emm <- emmeans(
-  model,
-  ~ relatedness_group | allele
-)
-
-pairs(emm, adjust = "tukey")
-
-########### Phenotype-by-Genotype by geography##########
-#
-# PANEL B
-#
-########## Phenotype-by-Genotype by geography###########
-COLOR_MAP_3 <- with(
-  master_data %>% distinct(geo, geo_color),
-  setNames(geo_color, geo)
-)
-
-#plot
-p_geography <- master_data %>%
-  filter(!is.na(allele)) %>%
-  # Ensure allele is a factor for consistent x-axis ordering
-  mutate(allele = factor(allele)) %>% 
-  ggplot(aes(x = allele, y = value)) +
-  
-  geom_boxplot(
-    fill = "white",      
-    color = "black",
-    linewidth = 0.6,     
-    width = 0.4,
-    outlier.shape = NA,
-    alpha = 0.5
-  ) +
-  
-  geom_jitter(
-    aes(
-      fill = geo,
-      color = geo
-    ),
-    position = position_jitter(width = 0.12, height = 0),
-    size = 0.45,
-    shape = 21,
-    alpha = 0.6
-  ) +
-  
-  scale_fill_manual(
-    values = COLOR_MAP_3,
-    name = "geo"
-  ) +
-  
-  scale_color_manual(
-    values = COLOR_MAP_3,
-    guide = "none"
-  ) +
-  
-  scale_fill_manual(values = COLOR_MAP_3) +
-  # Adds a small buffer at the top of the y-axis for cleaner presentation
-  scale_y_continuous(expand = expansion(mult = c(0.05, 0.1))) + 
-  
-  labs(
-    x = "Genotype", 
-    y = "Lifetime fecundity",  # Title Case
-    fill = "Geography"  # Clean legend title
-  ) +
-  
-  theme_classic() + 
-  theme(
-    axis.text.x = element_text(size = 11, color = "black", face = "italic"), 
-    axis.text.y = element_text(size = 11, color = "black"),
-    axis.title = element_text(size = 12, face = "bold"),
-    legend.position = "right",
-    legend.title = element_text(size = 12, face = "bold"),
-    legend.text = element_text(size = 11),
-    axis.line = element_line(linewidth = 0.6),
-    axis.ticks = element_line(linewidth = 0.6)
-  )
-p_geography
-
-
-
-#ANOVA
-model <- lm(
-  value ~ allele * geo,
-  data = master_data
-)
-
-anova(model)
-
-
-emm <- emmeans(
-  model,
-  ~ geo | allele
-)
-
-pairs(emm, adjust = "tukey")
-
-
-
-########### Phenotype-by-Genotype by substrate##########
-#
-# PANEL C
-#
-########## Phenotype-by-Genotype by substrate###########
-##left
-
-p_substrate <- master_data_subs %>%
-  filter(!is.na(allele)) %>%
-  # Ensure allele is a factor for consistent x-axis ordering
-  mutate(allele = factor(allele)) %>% 
-  ggplot(aes(x = allele, y = value)) +
-  
-  geom_boxplot(
-    fill = "white",      
-    color = "black",
-    linewidth = 0.6,     
-    width = 0.4,
-    outlier.shape = NA,
-    alpha = 0.5
-  ) +
-  
-  geom_jitter(
-    aes(
-      fill = substrate,
-      color = substrate
-    ),
-    position = position_jitter(width = 0.12, height = 0),
-    size = 0.45,
-    shape = 21,
-    alpha = 0.6
-  ) +
-  
-  guides(
-    color = "none"
-  ) +
-  
-  
-  #scale_fill_manual(values = COLOR_MAP_3) +
-  # Adds a small buffer at the top of the y-axis for cleaner presentation
-  scale_y_continuous(expand = expansion(mult = c(0.05, 0.1))) + 
-  
-  labs(
-    x = "Genotype", 
-    y = "Lifetime fecundity",  # Title Case
-    fill = "Substrate"  # Clean legend title
-  ) +
-  
-  theme_classic() + 
-  theme(
-    axis.text.x = element_text(size = 11, color = "black", face = "italic"), 
-    axis.text.y = element_text(size = 11, color = "black"),
-    axis.title = element_text(size = 12, face = "bold"),
-    legend.position = "right",
-    legend.title = element_text(size = 12, face = "bold"),
-    legend.text = element_text(size = 11),
-    axis.line = element_line(linewidth = 0.6),
-    axis.ticks = element_line(linewidth = 0.6)
-  )
-p_substrate
-
-#ANOVA
-model <- lm(
-  value ~ allele * substrate,
-  data = master_data_subs
-)
-
-anova(model)
-
-
-emm <- emmeans(
-  model,
-  ~ substrate | allele
-)
-
-pairs(emm, adjust = "tukey")
-
-
-  
 # ============================================================
-# COMMON THEME
+# USER SETTINGS
+# ============================================================
+gwas_raw <- read_tsv("Desktop/2026_Briggsae_fecundity_manuscript//processed_data/nemascan/20260903_1/avg_BS/gwa/inbred/avg_BS_inbred.gwa",
+  col_types = cols()
+)
+
+mapping_file <- read_tsv ("Desktop/2026_Briggsae_fecundity_manuscript//processed_data/262strains_avgBS_A3567_4_1_gwasmapping.tsv")
+genotype_matrix_file <- read_tsv("Desktop/2026_Briggsae_fecundity_manuscript/processed_data/nemascan/20260903_1/genotype_matrix.tsv.icloud")
+independent_tests_file <- read.table("/vast/eande106/projects/Nikita/briggsae_GWAS_2025/2026_Fecundity_manuscript/processed_data/nemascan/20260903_1/independent_tests.txt")
+qtl <- read_tsv("Desktop/2026_Briggsae_fecundity_manuscript/processed_data/nemascan/20260903_1/avg_BS/gwa/inbred/avg_BS_inbred_qtl.tsv")
+fine_mapping <- read_tsv ("Desktop/2026_Briggsae_fecundity_manuscript/processed_data/nemascan/20260903_1/avg_BS/fine_mapping/inbred/X_14531153_18159901/avg_BS_inbred_X_14531153_18159901.annotated.gwa")
+
+
+# ============================================================
+# HELPERS
 # ============================================================
 
-common_theme <- theme_classic(base_family = "Helvetica") +
-  theme(
-    # All text
-    text = element_text(
-      family = "Helvetica",
-      color = "black"
-    ),
-    
-    # Axis text
-    axis.text.x = element_text(
-      family = "Helvetica",
-      size = 11,
-      color = "black",
-      angle = 45,
-      hjust = 1
-    ),
-    axis.text.y = element_text(
-      family = "Helvetica",
-      size = 11,
-      color = "black"
-    ),
-    
-    # Axis titles
-    axis.title.x = element_blank(),
-    axis.title.y = element_text(
-      family = "Helvetica",
-      size = 12,
-      face = "plain"
-    ),
-    
-    # Small legend on the right
-    legend.position = "right",
-    legend.title = element_text(
-      family = "Helvetica",
-      size = 12,
-      face = "bold"
-    ),
-    legend.text = element_text(
-      family = "Helvetica",
-      size = 11
-    ),
-    
-    # Small legend keys
-    legend.key.size = unit(0.2, "cm"),
-    legend.key.width = unit(0.2, "cm"),
-    legend.key.height = unit(0.2, "cm"),
-    
-    # Compact legend spacing
-    legend.spacing.x = unit(0.05, "cm"),
-    legend.spacing.y = unit(0.02, "cm"),
-    legend.margin = margin(0, 0, 0, 0),
-    legend.box.margin = margin(0, 0, 0, 0),
-    
-    # Compact plot margins
-    plot.margin = margin(
-      t = 2,
-      r = 2,
-      b = 2,
-      l = 2
+safe_read_tsv <- function(path) {
+  if (is.null(path) || !file.exists(path)) return(NULL)
+  x <- tryCatch(
+    fread(path, data.table = FALSE, sep = "\t", header = TRUE, fill = TRUE),
+    error = function(e) NULL
+  )
+  if (is.null(x) || nrow(x) == 0) return(NULL)
+  names(x) <- trimws(names(x))
+  x
+}
+
+safe_read_csv <- function(path) {
+  if (is.null(path) || !file.exists(path)) return(NULL)
+  x <- tryCatch(
+    fread(path, data.table = FALSE, sep = ",", header = TRUE, fill = TRUE),
+    error = function(e) NULL
+  )
+  if (is.null(x) || nrow(x) == 0) return(NULL)
+  names(x) <- trimws(names(x))
+  x
+}
+
+
+
+read_genotype_matrix <- function(path) {
+  x <- safe_read_tsv(path)
+  if (is.null(x)) return(NULL)
+  names(x) <- trimws(names(x))
+  if (!all(c("CHROM", "POS", "REF", "ALT") %in% names(x))) return(NULL)
+  x %>%
+    mutate(
+      CHROM = as.character(CHROM),
+      POS = suppressWarnings(as.numeric(POS))
     )
+}
+
+standardize_gwa <- function(df) {
+  if (is.null(df) || nrow(df) == 0) return(NULL)
+  names(df) <- trimws(names(df))
+  
+  # harmonize chromosome column
+  if (!("CHR" %in% names(df))) {
+    if ("CHROM" %in% names(df)) df <- dplyr::rename(df, CHR = CHROM)
+    if ("Chr"   %in% names(df)) df <- dplyr::rename(df, CHR = Chr)
+    if ("chr"   %in% names(df)) df <- dplyr::rename(df, CHR = chr)
+  }
+  
+  # harmonize position column
+  if (!("POS" %in% names(df))) {
+    if ("BP" %in% names(df)) df <- dplyr::rename(df, POS = BP)
+    if ("bp" %in% names(df)) df <- dplyr::rename(df, POS = bp)
+    if ("pos" %in% names(df)) df <- dplyr::rename(df, POS = pos)
+  }
+  
+  # harmonize p-value column
+  if (!("P" %in% names(df))) {
+    if ("p" %in% names(df)) df <- dplyr::rename(df, P = p)
+    if ("PVAL" %in% names(df)) df <- dplyr::rename(df, P = PVAL)
+    if ("pval" %in% names(df)) df <- dplyr::rename(df, P = pval)
+  }
+  
+  if (!all(c("CHR", "POS", "P") %in% names(df))) return(NULL)
+  
+  df %>%
+    mutate(
+      CHR = as.character(CHR),
+      POS = suppressWarnings(as.numeric(POS)),
+      P   = suppressWarnings(as.numeric(P))
+    ) %>%
+    filter(!is.na(CHR), !is.na(POS), !is.na(P), P > 0)
+}
+
+find_trait_dirs <- function(root_dir) {
+  dirs <- list.dirs(root_dir, recursive = FALSE, full.names = TRUE)
+  dirs <- dirs[!basename(dirs) %in% c("Reports", "summary_figures")]
+  dirs
+}
+
+find_gwa_file <- function(trait_dir, method) {
+  exact <- file.path(trait_dir, "gwa", method, paste0(basename(trait_dir), "_", method, ".gwa"))
+  if (file.exists(exact)) return(exact)
+  
+  alt1 <- Sys.glob(file.path(trait_dir, "gwa", method, paste0("*_", method, ".gwa")))
+  if (length(alt1) > 0) return(alt1[[1]])
+  
+  alt2 <- Sys.glob(file.path(trait_dir, "gwa", method, "*.gwa"))
+  if (length(alt2) > 0) return(alt2[[1]])
+  
+  NULL
+}
+
+find_qtl_file <- function(trait_dir, method) {
+  candidates <- c(
+    file.path(trait_dir, "gwa", method, paste0(basename(trait_dir), "_", method, "_qtl.tsv")),
+    file.path(trait_dir, "gwa", method, paste0("*_", method, "_qtl.tsv")),
+    file.path(trait_dir, "gwa", method, "*.qtl.tsv")
   )
-# ============================================================
-# APPLY COMMON THEME TO ALL FIVE EXISTING PLOTS
-# ============================================================
+  for (pat in candidates) {
+    files <- Sys.glob(pat)
+    if (length(files) > 0) return(files[[1]])
+  }
+  return(NULL)
+}
 
-
-p_relatedness <- p_relatedness + common_theme
-p_geography <- p_geography + common_theme
-p_substrate <- p_substrate + common_theme
-
-
-# ============================================================
-# FINAL FIGURE
-# ============================================================
-
-final_figure <- (
-  wrap_plots(
-    p_relatedness,
-    p_geography,
-    p_substrate,
-    ncol = 1
-  ) +
-    plot_annotation(tag_levels = "a")
-) &
-  theme(
-    plot.tag = element_text(
-      family = "Helvetica",
-      size = 12,
-      face = "bold",
-      color = "black"
+read_qtl_and_sort <- function(qtl_file, method) {
+  qtl <- safe_read_tsv(qtl_file)
+  if (is.null(qtl) || nrow(qtl) == 0) return(NULL)
+  
+  qtl <- as_tibble(qtl)
+  # keep only rows with marker / peakPOS
+  qtl <- qtl %>%
+    mutate(
+      method = method,
+      CHROM = as.character(CHROM),
+      peakPOS = as.numeric(peakPOS),
+      startPOS = as.numeric(startPOS),
+      endPOS = as.numeric(endPOS)
+    ) %>%
+    arrange(
+      factor(CHROM, levels = roman_chr_levels),
+      peakPOS
     )
-  )
+  qtl
+}
 
-final_figure
+find_finemap_folder <- function(trait_dir, method, qtl_row) {
+  if (!all(c("CHROM", "startPOS", "endPOS") %in% names(qtl_row))) return(NULL)
+  region_name <- paste0(qtl_row$CHROM, "_", qtl_row$startPOS, "_", qtl_row$endPOS)
+  folder <- file.path(trait_dir, "fine_mapping", method, region_name)
+  if (!dir.exists(folder)) return(NULL)
+  folder
+}
+
+find_annotated_gwa <- function(finemap_folder) {
+  if (is.null(finemap_folder) || !dir.exists(finemap_folder)) return(NULL)
+  files <- Sys.glob(file.path(finemap_folder, "*.annotated.gwa"))
+  if (length(files) == 0) return(NULL)
+  files[[1]]
+}
+
+roman_chr_levels <- c("I", "II", "III", "IV", "V", "X", "MtDNA")
+
+# ============================================================
+# BLOCK COLOR PALETTE
+# ============================================================
+
+# Define colors for blocks
+block_colors <- c(
+  "N2" = "#000000",
+  "block_1" = "#E41A1C",
+  "block_2" = "#377EB8",
+  "block_3" = "#4DAF4A",
+  "block_4" = "#984EA3",
+  "block_5" = "#FF7F00",
+  "block_6" = "#FFFF33",
+  "block_7" = "#A65628",
+  "block_8" = "#F781BF",
+  "block_9" = "#999999",
+  "block_10" = "#66C2A5",
+  "block_11" = "#FC8D62",
+  "block_12" = "#8DA0CB",
+  "unknown" = "#CCCCCC"
+)
 
 
-ggsave("/vast/eande106/projects/Nikita/briggsae_GWAS_2025/2026_Fecundity_manuscript/plots/figureS10.tif",
-       plot = final_figure,  width = 7.5, height = 9, dpi = 350, units = "in", bg = "white")
 
+# ============================================================
+# LD 
+# ===========================================================
+
+
+plot_ld <- function(annot_df, method = "inbred") {
+  
+  if (is.null(annot_df) || nrow(annot_df) == 0 ||
+      !all(c("POS", "P", "LD", "SNP") %in% names(annot_df))) {
+    return(ggplot() + theme_void() + ggtitle("Missing required data"))
+  }
+  
+  # Convert columns to numeric if necessary
+  annot_df$POS <- as.numeric(as.character(annot_df$POS))
+  annot_df$P   <- as.numeric(as.character(annot_df$P))
+  annot_df$LD  <- as.numeric(as.character(annot_df$LD))
+  
+  # Identify the most significant SNP
+  valid_rows <- which(!is.na(annot_df$P) & annot_df$P > 0)
+  
+  if (length(valid_rows) == 0) {
+    return(ggplot() + theme_void() + ggtitle("No valid P-values"))
+  }
+  
+  peak_row <- annot_df[valid_rows[which.min(annot_df$P[valid_rows])], ]
+  peak_pos <- peak_row$POS[1]
+  
+  ggplot(annot_df, aes(x = POS / 1e6, y = -log10(P), fill = LD)) +
+    geom_point(shape = 23, size = 2, na.rm = TRUE) +
+    geom_point(
+      data = peak_row,
+      shape = 23,
+      size = 2,
+      fill = "red"
+    ) +
+    geom_vline(
+      xintercept = peak_pos / 1e6,
+      linetype = 3,
+      color = "black"
+    ) +
+    scale_fill_distiller(
+      palette = "YlGnBu",
+      direction = 1,
+      name = expression(R^2)
+    ) +
+    labs(
+      title = paste0(toupper(method), " LD: ", peak_row$SNP[1]),
+      x = "Genomic position (Mb)",
+      y = expression(-log[10](italic(p)))
+    ) +
+    theme_bw(base_size = 12, base_family = "Helvetica") +
+    theme(
+      text = element_text(family = "Helvetica", color = "black"),
+      plot.title = element_blank(),
+        #family = "Helvetica",
+       # hjust = 0.5,
+        #face = "bold"
+      #),
+      axis.title = element_text(family = "Helvetica"),
+      axis.text = element_text(family = "Helvetica"),
+      legend.title = element_text(family = "Helvetica"),
+      legend.text = element_text(family = "Helvetica"),
+      panel.grid = element_blank()
+    )
+}
+
+p_ld <- plot_ld(
+  annot_df = fine_mapping,
+  method = "inbred"
+)
+
+p_ld
+
+ggsave("Desktop/2026_Briggsae_fecundity_manuscript/plots/20261201_figureS10.tif",
+       plot = p_ld, width = 7.5, height = 2.5, dpi = 350, units = "in", bg = "white")
