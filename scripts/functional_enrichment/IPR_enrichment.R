@@ -2,7 +2,6 @@ library(readr)
 library(dplyr)
 library(ggplot2)
 library(tidyr)
-# library(enrichplot)
 library(stringr)
 library(ape)
 
@@ -27,8 +26,6 @@ ipr <- readr::read_tsv("../../processed_data/functional_enrichment/QX1410_IPR_an
   dplyr::filter(IPR_description != "-") %>%
   dplyr::distinct()
 
-# write.table(ipr %>% dplyr::rename(`QX1410 transcript` = QX1410, `IPR accession` = IPR_accession, `IPR description` = IPR_description, `Gene ontology ID` = GO), "../../tables/supplementary/IPR_annotations_QX1410.tsv", quote = F, col.names = T, row.name = F, sep = "\t")
-
 #==============================================================================================================================================================================================================================#
 
 # INTERPROSCAN FUNCTIONAL ENRICHMENT
@@ -43,6 +40,11 @@ qtl_genes <- allQX %>% dplyr::filter(chrom == "X" & start <= 16163640 & end >= 1
 # Define universe & QTL (annotated-only universe) 
 univ_genes <- ipr_background_genes
 qtl_genes_ipr  <- intersect(qtl_genes, ipr_background_genes) # 121 genes in the QTL have an IPR annotation
+
+ipr_clean_table <- ipr %>% dplyr::mutate(`In QTL` = ifelse(QX1410 %in% qtl_genes_ipr, TRUE, FALSE))
+
+# Save supplementary table
+# write.table(ipr_clean_table %>% dplyr::rename(`QX1410 transcript` = QX1410, `IPR accession` = IPR_accession, `IPR description` = IPR_description, `Gene ontology ID` = GO), "../../tables/supplementary/IPR_annotations_QX1410_QTL_resolution.tsv", quote = F, col.names = T, row.name = F, sep = "\t")
 
 N <- length(univ_genes)
 n <- length(qtl_genes_ipr)
@@ -105,4 +107,4 @@ ipr_sig_gene_collapsed <- ipr %>%
   dplyr::rename(`IPR accession` = IPR_accession, `IPR description` = IPR_description, `Gene Ontology ID` = GO)
 
 # Save a table
-write.table(ipr_sig_gene_collapsed, "../../tables/supplementary/IPR_enrichment_QTL.tsv", row.names = F, col.names = T, sep = "\t")
+# write.table(ipr_sig_gene_collapsed, "../../tables/supplementary/IPR_enrichment_QTL.tsv", row.names = F, col.names = T, sep = "\t")
